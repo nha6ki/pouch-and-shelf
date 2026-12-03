@@ -19,5 +19,7 @@ document.documentElement.lang=lang;
 try{sessionStorage.setItem('ps-language',lang)}catch{}
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 </script>
-<script defer src="./store.js"></script>
+<link rel="stylesheet" href="./navigation.css">
+<script defer src="./navigation.js"></script>
+<script defer src="./store.js?v=nav1"></script>
 </head><body><div id="root"><noscript>JavaScriptを有効にしてください。 Please enable JavaScript to try the store.</noscript></div></body></html>

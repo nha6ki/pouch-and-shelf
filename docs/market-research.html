@@ -4,17 +4,19 @@
 <link rel="stylesheet" href="./reports.css">
 <link rel="alternate" hreflang="en" href="./market-research-en.html">
 <link rel="alternate" hreflang="ja" href="./market-research.html">
+<link rel="stylesheet" href="./navigation.css">
+<script defer src="./navigation.js"></script>
 </head>
 <body class="market" id="top">
 <a href="#main-ja" class="skip">本文へ移動</a>
-<header class="mast wrap">
+<ps-navigation class="wrap" data-page="research" data-lang="ja"></ps-navigation><noscript><header class="mast wrap">
 <a class="brand" href="./?lang=ja"><img src="./logo.svg" alt="Pouch &amp; Shelf" width="483" height="76"></a>
 <nav aria-label="メインメニュー">
 <a href="./market-research.html" aria-current="page">市場調査</a>
 <a href="./launch-brief.html#ja">品ぞろえと価格</a>
 <a href="./project-ja.html">制作事例</a></nav>
 <div class="actions"><a class="lang" href="./market-research-en.html" lang="en" hreflang="en">English</a><a class="button" href="./?lang=ja">商品一覧 <span aria-hidden="true">→</span></a></div>
-</header><main id="main-ja" class="wrap">
+</header></noscript><main id="main-ja" class="wrap">
 <section class="hero">
 <div class="copy"><div class="eyebrow">国内市場調査　/　2026年12月3日更新</div>
 <h1>猫用ウェットパウチの<br>価格と品ぞろえ</h1>
@@ -111,13 +113,5 @@
 <tr><td data-label="ID">R30</td><td data-label="ブランド・商品">おさかな生活 まぐろ</td><td data-label="内容量">60g × 3</td><td data-label="用途">一般食</td><td data-label="確認日">2026-12-03</td><td data-label="販売者">ペテモオンラインストア</td><td data-label="税込商品価格">¥382</td><td data-label="円／袋">127.33</td><td data-label="円／100g">212.22</td><td data-label="価格種別・注記">税込表示</td><td data-label="出典"><a href="https://www.aixia.jp/product/detail_4571104719618">商品</a> <a href="https://shop.petemo.jp/items/4571104719618">価格</a></td></tr>
 </tbody></table></div></section>
 </main><footer class="wrap"><a class="foot-next" href="./launch-brief.html#ja">品ぞろえと価格の決め方を見る <span aria-hidden="true">→</span></a><a href="#top">先頭へ ↑</a></footer><script>const search=document.querySelector('#search');const offers=[...document.querySelectorAll('#catalog tbody tr')];function filterOffers(){let count=0;const term=search.value.trim().normalize('NFKC').toLowerCase();for(const row of offers){row.hidden=!row.textContent.normalize('NFKC').toLowerCase().includes(term);if(!row.hidden)count++}document.querySelector('#shown').textContent=count+'件';document.querySelector('.none').hidden=count!==0}search.addEventListener('input',filterOffers);window.addEventListener('pageshow',filterOffers);filterOffers()</script>
-<script>
-function matchSection() {
-  const link = document.querySelector('.actions .lang');
-  const section = location.hash.slice(1);
-  link.hash = /^(sales|revision|history|panel|catalog|R[0-9]{2})$/.test(section) ? section : '';
-}
-window.addEventListener('hashchange', matchSection);
-matchSection();
-</script>
+
 </body></html>

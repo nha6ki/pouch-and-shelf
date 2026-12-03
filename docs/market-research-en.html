@@ -5,17 +5,19 @@
 <link rel="stylesheet" href="./reports.css">
 <link rel="alternate" hreflang="en" href="./market-research-en.html">
 <link rel="alternate" hreflang="ja" href="./market-research.html">
+<link rel="stylesheet" href="./navigation.css">
+<script defer src="./navigation.js"></script>
 </head>
 <body class="market" id="top">
 <a href="#main-en" class="skip">Skip to content</a>
-<header class="mast wrap">
+<ps-navigation class="wrap" data-page="research" data-lang="en"></ps-navigation><noscript><header class="mast wrap">
 <a class="brand" href="./?lang=en"><img src="./logo.svg" alt="Pouch &amp; Shelf" width="483" height="76"></a>
 <nav aria-label="Main">
 <a href="./market-research-en.html" aria-current="page">Market research</a>
 <a href="./launch-brief.html#en">Pricing</a>
 <a href="./project.html">Case study</a></nav>
 <div class="actions"><a class="lang" href="./market-research.html" lang="ja" hreflang="ja">日本語</a><a class="button" href="./?lang=en">Shop <span aria-hidden="true">→</span></a></div>
-</header><main id="main-en" class="wrap">
+</header></noscript><main id="main-en" class="wrap">
 <section class="hero">
 <div class="copy"><div class="eyebrow">Market research · 3 Dec 2026</div>
 <h1>Wet cat food pouch <br>prices in Japan</h1>
@@ -201,13 +203,5 @@ function filterOffers() {
 search.addEventListener('input', filterOffers);
 window.addEventListener('pageshow', filterOffers);
 filterOffers();</script>
-<script>
-function matchSection() {
-  const link = document.querySelector('.actions .lang');
-  const section = location.hash.slice(1);
-  link.hash = /^(sales|revision|history|panel|catalog|R[0-9]{2})$/.test(section) ? section : '';
-}
-window.addEventListener('hashchange', matchSection);
-matchSection();
-</script>
+
 </body></html>

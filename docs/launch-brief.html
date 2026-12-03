@@ -1,18 +1,21 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pouch &amp; Shelf | 品ぞろえと価格</title>
 <meta name="theme-color" content="#fffaf1">
 <link rel="stylesheet" href="./reports.css">
+<link rel="stylesheet" href="./navigation.css">
+<script defer src="./navigation.js"></script>
 </head>
 <body class="brief">
+<ps-navigation class="wrap" data-page="pricing" data-lang="ja"></ps-navigation>
 <div class="edition" lang="ja" id="ja">
 <a href="#main-ja" class="skip">本文へ移動</a>
-<header class="mast wrap">
+<noscript><header class="mast wrap">
 <a class="brand" href="./?lang=ja"><img src="./logo.svg" alt="Pouch &amp; Shelf" width="483" height="76"></a>
 <nav aria-label="メインメニュー">
 <a href="./market-research.html">市場調査</a>
 <a href="./launch-brief.html#ja" aria-current="page">品ぞろえと価格</a>
 <a href="./project-ja.html">制作事例</a></nav>
 <div class="actions"><a class="lang" href="#en" lang="en" hreflang="en">English</a><a class="button" href="./?lang=ja">商品一覧 <span aria-hidden="true">→</span></a></div>
-</header>
+</header></noscript>
 <main id="main-ja" class="wrap">
 <section class="hero">
 <div class="copy"><div class="eyebrow">品ぞろえと価格　/　2026年12月3日</div>
@@ -40,14 +43,14 @@
 </div>
 <div class="edition" lang="en" id="en">
 <a href="#main-en" class="skip">Skip to content</a>
-<header class="mast wrap">
+<noscript><header class="mast wrap">
 <a class="brand" href="./?lang=en"><img src="./logo.svg" alt="Pouch &amp; Shelf" width="483" height="76"></a>
 <nav aria-label="Main">
 <a href="./market-research-en.html">Market research</a>
 <a href="./launch-brief.html#en" aria-current="page">Pricing</a>
 <a href="./project.html">Case study</a></nav>
 <div class="actions"><a class="lang" href="#ja" lang="ja" hreflang="ja">日本語</a><a class="button" href="./?lang=en">Shop <span aria-hidden="true">→</span></a></div>
-</header>
+</header></noscript>
 <main id="main-en" class="wrap">
 <section class="hero">
 <div class="copy"><div class="eyebrow">Product range &amp; pricing　/　3 Dec 2026</div>
@@ -78,9 +81,11 @@
 function language(){
  const lang=['#en','#range-en','#main-en'].includes(location.hash)?'en':'ja';
  document.documentElement.lang=lang;
+ document.querySelector("ps-navigation").dataset.lang=lang;
  document.title=lang==='ja'?'Pouch & Shelf | 品ぞろえと価格':'Product range and pricing | Pouch & Shelf';
  for(const el of document.querySelectorAll('.edition')) el.hidden=el.id!==lang;
  if(location.hash==='#'+lang) window.scrollTo(0,0);
+ else if(location.hash==='#range-'+lang) document.getElementById('range-'+lang)?.scrollIntoView();
 }
 language();
 window.addEventListener('hashchange',language);

@@ -12,10 +12,12 @@ main,footer{width:min(90%,1070px);margin:auto}
 h1,h2{text-wrap:balance;line-height:1.12;font-family:Georgia,serif;letter-spacing:-.035em}
 h1{font-size:clamp(2.65rem,5vw,4.45rem);margin:.23em 0 .34em}
 h2{font-size:clamp(1.8rem,3vw,2.6rem);margin:.24em 0 .6em}
-:lang(ja) h1,:lang(ja) h2{font-family:inherit;line-height:1.42;letter-spacing:-.025em}
+html:lang(ja){font-family:system-ui,"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans CJK JP",sans-serif;line-break:strict;overflow-wrap:anywhere}
+html:lang(ja) :is(h1,h2){font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;font-weight:600;line-height:1.42;letter-spacing:-.025em}
+html:lang(ja) h1 .project-name{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.063em}
 :lang(ja) h1{font-size:clamp(2.1rem,4.2vw,3.45rem)}
 :lang(ja) h2{font-size:clamp(1.48rem,2.7vw,2rem)}
-:lang(ja) p{line-height:1.95}
+html:lang(ja) :is(.intro,section) p:not(.refs,.note){font-size:1rem;line-height:1.9}
 .intro p{font-size:1.1rem;max-width:52ch}
 img{display:block;width:100%;height:auto;border-radius:16px}
 .intro img{aspect-ratio:1;max-width:400px;justify-self:end}

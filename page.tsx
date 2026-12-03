@@ -276,8 +276,8 @@ export default function Page() {
           <button data-testid="add-set" disabled={locked || !capacity("set")}
             onClick={() => changeQuantity("set", (cart.set ?? 0) + 1)}>{addLabel("set")}</button>
         <aside aria-live="polite">
-          <b data-testid="sets">{data?.availableSets ?? "…"}</b>
-          {text("セット販売可能", data?.availableSets === 1 ? "set available" : "sets available")}
+          {text("在庫 ", "")}<b data-testid="sets">{data?.availableSets ?? "…"}</b>
+          {text("セット", data?.availableSets === 1 ? "set available" : "sets available")}
           {data && count>0 && <div>{text("カートを考慮した追加可能数 ","More trios you can add: ")}{capacity("set")}</div>}
         </aside>
         </div>
@@ -300,7 +300,7 @@ export default function Page() {
               <h3><button className="name-link" onClick={()=>{track("view",key);selectSku(key);detail.current?.showModal()}}>{samples[key][Number(en)]}</button></h3>
               <p>{item.texture[Number(en)]} · {item.grams}g</p>
               <div className="unit"><b>{yen(item.price)}</b> <small>{yen(Number((item.price * 100 / item.grams).toFixed(2)))} / 100g</small></div>
-              <small className="stock-label">{text("販売可能 ", "Available ")}{available ?? "…"}{text("袋", " pouches")}</small>
+              <small className="stock-label">{text("在庫 ", "Available ")}{available ?? "…"}{text("袋", " pouches")}</small>
               <button data-testid={"add-" + key}
                 aria-label={itemName(key) + (capacity(key)?text("をカートに追加", " · Add to cart"):" · "+addLabel(key))}
                 disabled={locked || !capacity(key)}
@@ -345,7 +345,7 @@ export default function Page() {
             </li>)}
           </ul>
           <div className="summary"><h2>{text("お支払い明細","Summary")}</h2>
-          {shortages.map(row => <p role="alert" key={row.sku}>{itemName(row.sku)} · {text("必要 ", "Requested ")}{pouchDemand(cart,row.sku)}{text("袋 ／ 販売可能 ", " pouches / available ")}{row.available}{text("袋。数量を減らしてください。", ". Reduce the quantity to continue.")}</p>)}
+          {shortages.map(row => <p role="alert" key={row.sku}>{itemName(row.sku)} · {text("必要 ", "Requested ")}{pouchDemand(cart,row.sku)}{text("袋 ／ 在庫 ", " pouches / available ")}{row.available}{text("袋。数量を減らしてください。", ". Reduce the quantity to continue.")}</p>)}
           <p className="pricebreak" aria-live="polite">
             {text("商品（税込）", "Items (tax incl.) ")}{yen(preview.subtotal)} · {text("デモ送料 ", "Demo shipping ")}{yen(preview.shipping)}<br />
             <strong>{text("注文合計 ", "Order total ")}{yen(preview.total)}</strong>
@@ -371,8 +371,8 @@ export default function Page() {
         <p className="insight-link"><a href={"./insights.html?lang="+(en?"en":"ja")}>{text("アクセス解析・注文分析","Traffic and orders")}</a></p>
         <div className="metrics">{[
           [text("出荷待ち","Open orders"),openOrders],
-          [text("販売可能な袋数","Available pouches"),data?.rows.reduce((n,r)=>n+r.available,0)],
-          [text("販売可能セット","Available trios"),data?.availableSets],
+          [text("有効在庫（袋）","Available pouches"),data?.rows.reduce((n,r)=>n+r.available,0)],
+          [text("セット在庫（組）","Available trios"),data?.availableSets],
           [text("要再計数ロット","Lots to recount"),data?.lots.filter(l=>l.review).length]
         ].map(([label,value])=><div key={label}><small>{label}</small><b>{value??"…"}</b></div>)}</div>
         <div className="desk-grid">
@@ -385,7 +385,7 @@ export default function Page() {
                 text("商品", "Product"),
                 text("実棚", "On hand"),
                 text("引当済", "Reserved"),
-                text("販売可能", "Available"),
+                text("有効在庫", "Available"),
               ].map((v) => (
                 <th key={v}>{v}</th>
               ))}
@@ -404,7 +404,7 @@ export default function Page() {
             ))}
           </tbody>
         </table>
-        <p className="note">{text("判定日（日本時間）","Inventory date (Japan time) ")}{data?.day} · {text("賞味期限当日は販売・出荷できます。","Pouches can be sold and shipped through their best-before date.")}</p>
+        <p className="note">{text("判定日（日本時間）","Inventory date (Japan time) ")}{data?.day} · {text("賞味期限当日まで販売・出荷できます。有効在庫は、実棚から引当済みの分と、期限切れ・再計数中のロットを除いた数です。","Pouches can be sold and shipped through their best-before date.")}</p>
         <details className="lot-details counting"><summary>{text("オフライン棚卸しを試す","Try an offline count")}</summary>
           <p>{text("このタブでAndroidの保存と同期を再現します。C-02を2袋で保存し、同じロットに入荷してから同期すると、再計数が必要になります。","Simulate the Android workflow in this tab. Save a count of 2 for C-02, receive more into C-02, then sync. The store will ask you to recount.")}</p>
           {data?.pending?<><p role="status">{data.pending.lot} · {data.pending.observed} · {text("未送信","Pending")}</p>
@@ -418,7 +418,7 @@ export default function Page() {
           {data?.lots.some(l => l.lot === "LEGACY") && <p>{text("LEGACY は旧版在庫の移行用ロットです。賞味期限は移行日から30日後のデモ用仮日付です。","LEGACY identifies migrated demo stock with an assigned date 30 days after migration.")}</p>}
           <div className="lot-list">{data?.lots.map(l => <div key={l.sku+l.lot} className="lot-row">
             <b>{itemName(l.sku)} · {l.lot}</b> <span>{l.expiry} · {l.review && text("要再計数・新規引当停止 ／ ","Under review · holds paused / ")}{l.expired ? text("期限切れ","Expired") : text("期限内","In date")}</span>
-            <small>{text("実棚 ","On hand ")}{l.on_hand} ／ {text("引当 ","Held ")}{l.held} ／ {text("販売可能 ","Available ")}{l.available}</small>
+            <small>{text("実棚 ","On hand ")}{l.on_hand} ／ {text("引当 ","Held ")}{l.held} ／ {text("有効在庫 ","Available ")}{l.available}</small>
           </div>)}</div>
         </details>
         <details className="lot-details"><summary>{text("直近の在庫履歴（最大50件）","Recent stock movements (up to 50)")}</summary>

@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://nha6ki.github.io/pouch-and-shelf/shop-ja.jpg">
 <meta property="og:title" content="Pouch &amp; Shelf の開発工程">
 <meta property="og:description" content="猫用ウェットフード6商品の予備調査から、日英ストア、Android棚卸し、公開前の不具合修正、GitHub Pagesでの公開までを、各版の検証記録からたどります。">
-<link rel="stylesheet" href="./development.css?v=2">
+<link rel="stylesheet" href="./development.css?v=3">
 <link rel="stylesheet" href="./navigation.css?v=layout2">
 <script defer src="./navigation.js?v=layout2"></script>
 </head>
@@ -22,7 +22,7 @@
 <main id="main">
 <div class="intro">
 <div><div class="kicker">開発記録　2026年12月2日〜3日</div>
-<h1>Pouch &amp; Shelf<br>の開発工程</h1>
+<h1><span class="project-name" lang="en">Pouch &amp; Shelf</span><br>の開発工程</h1>
 <p>サーモンが残り3袋のとき、3種セットを2つと単品を1袋選んだら、どちらの追加ボタンも止まるはずです。最初に決めたこの在庫ルールが、公開直前のカートでは守られていませんでした。</p>
 </div>
 <img src="./trio.webp" width="1254" height="1254" alt="チキン、ツナ、サーモンの食べ比べセット">
@@ -48,9 +48,10 @@
 </section>
 <section id="inventory">
 <div class="version"><b>02</b>v0.4.0 – v0.5.0</div>
-<h2>出荷しても、販売できるセット数は変わらない</h2>
-<p>セット専用の在庫は持たず、各味を1袋ずつ使います。注文確定時に商品を確保し、その数量を「引当」として記録しました。出荷時には実棚と引当が同じだけ減るので、販売可能数を二重に減らさずに済みます。</p>
-<table><caption>サーモン単品を1袋注文したとき</caption><thead><tr><th scope="col">操作</th><th scope="col">実棚</th><th scope="col">引当</th><th scope="col">販売可能セット数</th></tr></thead><tbody>
+<h2>出荷しても、セットの在庫数は変わらない</h2>
+<p>セット専用の在庫は持たず、各味を1袋ずつ使います。新しい注文に使える分を「有効在庫」と呼びます。3種類のうち有効在庫が最も少ない商品がサーモンで、残りが3袋なら、セットの在庫は3組です。</p>
+<p>注文が確定すると、注文分を確保して「引当」として記録します。この時点で有効在庫が減ります。出荷時には実棚と引当が同じだけ減るため、有効在庫は変わりません。</p>
+<table><caption>サーモン単品を1袋注文したとき</caption><thead><tr><th scope="col">操作</th><th scope="col">実棚</th><th scope="col">引当</th><th scope="col">セット在庫</th></tr></thead><tbody>
 <tr><th scope="row">開始</th><td>3</td><td>0</td><td>3</td></tr>
 <tr><th scope="row">カートに追加</th><td>3</td><td>0</td><td>3</td></tr>
 <tr><th scope="row">注文を確定</th><td>3</td><td>1</td><td>2</td></tr>
@@ -64,7 +65,7 @@
 <div class="version"><b>03</b>v0.6.0 – v0.6.1</div>
 <h2>端末で数えた4袋が、同期時には3袋に</h2>
 <p>Androidアプリは、数えた袋数、ロットの更新番号、操作IDをRoomに保存し、WorkManagerで同じIDを使って再送します。最初はエミュレーターが起動中に終了したため、先にJVMテストと代替クライアントで再送を確認しました。その後、Android 15のPixel 7エミュレーターで次の試験を行いました。</p>
-<table><caption>v0.6.0の記録。サーモンのロット C-02</caption><thead><tr><th scope="col">操作</th><th scope="col">実棚</th><th scope="col">更新番号</th><th scope="col">販売可能セット数</th></tr></thead><tbody>
+<table><caption>v0.6.0の記録。サーモンのロット C-02</caption><thead><tr><th scope="col">操作</th><th scope="col">実棚</th><th scope="col">更新番号</th><th scope="col">セット在庫</th></tr></thead><tbody>
 <tr><th scope="row">開始</th><td>2</td><td>1</td><td>3</td></tr>
 <tr><th scope="row">圏外で4袋と記録し、再起動</th><td>2</td><td>1</td><td>3</td></tr>
 <tr><th scope="row">初回同期</th><td>4</td><td>2</td><td>5</td></tr>
@@ -74,7 +75,7 @@
 <tr class="hold"><th scope="row">古い4袋が到着・保留</th><td>3</td><td>5</td><td>0</td></tr>
 <tr><th scope="row">3袋と再計数</th><td>3</td><td>6</td><td>3</td></tr>
 </tbody></table>
-<p>2袋の出荷にはC-01の最後の1袋とC-02の1袋を使いました。古い「4袋」が届いてもC-02は3袋のままです。残りのサーモンはすべてこのロットにあったため、確認中は販売可能なセットが0になりました。3袋と数え直すと、入荷なしで3セットに戻りました。</p>
+<p>2袋の出荷にはC-01の最後の1袋とC-02の1袋を使いました。古い「4袋」が届いてもC-02は3袋のままです。残りのサーモンはすべてこのロットにあったため、確認中はセットの在庫表示が0になりました。3袋と数え直すと、入荷なしで3セットに戻りました。</p>
 <p class="note">12項目中9件合格、0件不合格、3件未確認。未確認はカメラ拒否後の手入力、実機での印刷QR読取、端末の文字拡大です。ログからは自動同期と手動同期を区別できません。</p>
 <p>試験中には、再起動すると日本語が英語に戻ることと、同期後も未送信の案内が残ることに気づきました。v0.6.1で両方を修正し、Robolectricの4テストに合格。更新後の画像でも表示を確認しました。上の通し試験は修正前の記録です。</p>
 <p class="refs"><a href="https://docs.google.com/spreadsheets/d/1cHE8VE5aPhHtS6vRaxZ80y8CNq5o5ObW2O-l3tKa_28/edit?usp=sharing">8時点の在庫記録をGoogle スプレッドシートで見る</a><a href="./project-ja.html#inventory">在庫の変化をたどる</a></p>

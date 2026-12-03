@@ -16,7 +16,7 @@ type Snapshot = {
   orders: { id: string; status: string; quantities: Partial<Record<Sku, number>>; receipt: Receipt | null; blocked: boolean; canReplace: boolean; allocations: Assignment[] }[];
 };
 const errors: Record<string, [string, string]> = {
-  expired: ["引当済みのロットが期限切れです。店舗管理の出荷管理で代替在庫を確認してください。", "A reserved lot has expired. Check replacement stock under Fulfillment in the store desk."],
+  expired: ["引当済みのロットが期限切れです。「在庫・出荷管理」で代替在庫を確認してください。", "A reserved lot has expired. Check replacement stock under Fulfillment in the store desk."],
   lotDateConflict: ["このロット番号は別の賞味期限で登録済みです。", "This lot code already has a different best-before date."],
   lotInput: ["ロット番号と有効な日付を入力してください。", "Enter a lot code and a valid date."],
   shortage: [
@@ -82,7 +82,7 @@ export default function Page() {
   },[en]);
   const names:Record<string,[string,string]>={
       shop:["猫用ウェットフード6種","Wet cat food in Japan"],
-      cart:["カート","Cart"], orders:["注文履歴","Orders"], store:["店舗管理","Store desk"]
+      cart:["カート","Cart"], orders:["注文履歴","Orders"], store:["在庫・出荷管理","Store desk"]
     };
 
   useEffect(() => {
@@ -366,9 +366,7 @@ export default function Page() {
         </div>}
       </section>
       <div hidden={!store} className="desk">
-        <h1>{text("店舗管理","Store desk")}</h1>
-        <p className="note">{text("デモ店舗です。入荷や出荷は、このブラウザのテスト注文と在庫に反映されます。","This demo shares stock and test orders with the shop in this browser.")}</p>
-        <p className="insight-link"><a href={"./insights.html?lang="+(en?"en":"ja")}>{text("アクセス解析・注文分析","Traffic and orders")}</a></p>
+        <h1>{text("在庫・出荷管理","Store desk")}</h1>
         <div className="metrics">{[
           [text("出荷待ち","Open orders"),openOrders],
           [text("有効在庫（袋）","Available pouches"),data?.rows.reduce((n,r)=>n+r.available,0)],

@@ -12,9 +12,9 @@
 <meta name="description" content="国内36商品の価格調査をもとに、猫用ウェットフードの通販サイトを日英2言語で制作。単品とセットの在庫を一緒に管理する仕組みと、Androidで棚卸し中に出荷が起きたときの動作を紹介します。">
 <meta name="theme-color" content="#faf8f1">
 <link rel="stylesheet" href="./project.css?v=3">
-<script defer src="./project.js?v=layout2"></script>
+<script defer src="./project.js?v=labels3"></script>
 <link rel="stylesheet" href="./navigation.css?v=layout2">
-<script defer src="./navigation.js?v=layout2"></script>
+<script defer src="./navigation.js?v=labels3"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">本文へ移動</a>
@@ -56,9 +56,9 @@
 <section class="show" id="storefront"><div class="wrap block">
 <div class="eyebrow">ストアとアクセス解析</div>
 <h2>言語を変えても、カートはそのまま</h2>
-<p class="intro">商品一覧、カート、注文分析の画面を日本語と英語で見比べられます。ストアで言語を切り替えても、カートの数量と円建ての合計金額は変わりません。</p>
+<p class="intro">商品一覧、カート、ストア分析の画面を日本語と英語で見比べられます。ストアで言語を切り替えても、カートの数量と円建ての合計金額は変わりません。</p>
 <div class="tools"><div class="modes" role="group" aria-label="表示する画面">
-<button data-view="shop" aria-pressed="false">商品一覧</button><button data-view="cart" aria-pressed="true">カート</button><button data-view="insights" aria-pressed="false">注文分析</button>
+<button data-view="shop" aria-pressed="false">商品一覧</button><button data-view="cart" aria-pressed="true">カート</button><button data-view="insights" aria-pressed="false">ストア分析</button>
 </div><div class="locales" role="group" aria-label="画像内の言語"><button data-lang="ja" aria-pressed="true">日本語</button><button data-lang="en" lang="en" aria-pressed="false">English</button></div></div>
 <div class="gallery">
 <figure><button id="expand" aria-label="画面を拡大する"><img id="screen" width="1280" height="720" src="./cart-ja.jpg" alt="日本語版のカートにサーモン単品1袋と食べ比べセット2組が入った状態"></button><figcaption>ローカル版 v0.12 の画面です。画像を選ぶと拡大できます。</figcaption></figure>
@@ -84,12 +84,12 @@
 <h3 id="decision">再計数まで販売を一時停止</h3>
 <p id="why">棚卸しの後に出荷があったため、店舗はC-02の在庫を3袋のまま保ち、新規注文への引き当てを止めます。C-01も空なので、販売できるセットは一時的に0組になります。</p>
 </div></div>
-<p class="note">上の図はAndroidアプリ v0.6.0の検証記録に基づいています。ブラウザ版では「店舗管理」で棚卸しの仮保存後に入荷を登録すると、同様の競合を試せます。</p>
+<p class="note">上の図はAndroidアプリ v0.6.0の検証記録に基づいています。ブラウザ版では「在庫・出荷管理」で棚卸しの仮保存後に入荷を登録すると、同様の競合を試せます。</p>
 <a class="line" href="./?lang=ja#store">オフライン棚卸しを試す</a>
 </section>
 <section class="wrap block split proof" id="testing">
 <div><div class="eyebrow">品質検証</div><h2>検証したこと</h2>
-<p>注文完了の応答が届かずに再送しても注文は1件だけになること、キャンセルすると確保済みの在庫が戻ること、注文分析では商品代金に送料を含めないことを確認しました。</p>
+<p>注文完了の応答が届かずに再送しても注文は1件だけになること、キャンセルすると確保済みの在庫が戻ること、ストア分析では商品代金に送料を含めないことを確認しました。</p>
 <p>Androidエミュレーターでは、オフラインでのアプリ再起動、同じ記録の再同期、棚卸しと出荷の競合を検証しました。カメラ権限を拒否した後の手入力、印刷したQRコードの実機での読み取り、文字を拡大したときの操作性は未確認です。</p></div>
 <div><h3>ローカル環境でのテスト結果</h3>
 <dl class="results"><div><dt>Node.js テスト</dt><dd>26件合格</dd></div><div><dt>Chromium テストスイート</dt><dd>8件合格</dd></div><div><dt>Android JVM テスト</dt><dd>4件合格</dd></div></dl>
@@ -97,5 +97,5 @@
 </section>
 <section class="end"><div class="wrap"><div><h2>残り3袋で試してみる</h2><p>食べ比べセットを2組、サーモンの単品を1袋カートに入れてください。次に単品を取り除き、どの商品の数量を増やせるようになるか確かめてみてください。</p></div><div class="links"><a class="pill" href="./?lang=ja">日本語で試す</a><a class="line" lang="en" href="./?lang=en">Open in English</a></div></div></section>
 </main>
-<footer class="wrap"><a class="line" href="https://nha6ki.github.io/">Haruki Niwa</a><p>ブラウザ版の操作記録は開いているタブ内に保存されます。ローカル版はNext.jsとPostgreSQLを使い、AndroidアプリはKotlin、Room、WorkManagerで実装しました。商品とAIで生成したパッケージは架空のものです。実際の決済や配送はありません。</p><a class="line" href="#top">先頭へ</a><a class="line" href="https://github.com/nha6ki/pouch-and-shelf">GitHub</a></footer>
+<footer class="wrap"><a class="line" href="https://nha6ki.github.io/">Haruki Niwa</a><p>ブラウザ版の操作記録は開いているタブ内に保存されます。商品とAIで生成したパッケージは架空のものです。実際の決済や配送はありません。</p><a class="line" href="#top">先頭へ</a><a class="line" href="https://github.com/nha6ki/pouch-and-shelf">GitHub</a></footer>
 </body></html>

@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Pouch &amp; Shelf | Store insights</title>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ストア分析 | Pouch &amp; Shelf</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4eb;color:#222d28;font:15px/1.5 system-ui,"Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums}
 main{max-width:1200px;margin:auto;padding:0 4% 56px}header,nav,.toolbar,.line,.heading,.actions,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #c8c9bd}header svg{width:218px;display:block}button,select{font:inherit;cursor:pointer;padding:8px 14px;border-radius:10px;border:1px solid #ced0c3;background:#fffef9;color:inherit;font-size:14px;min-height:40px}button:hover{border-color:#233d33}a{color:inherit;text-underline-offset:4px}
@@ -11,7 +11,7 @@ table{width:100%;border-collapse:collapse;margin:10px 0}td,th{padding:12px 6px;t
 @media(max-width:850px){.cards{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.cards,.pair{gap:10px}.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:9px}.toolbar label{min-width:0}.toolbar select{width:100%}.toolbar button{grid-column:span 2}header svg{width:170px}section,article,details{padding:16px}.wide table,.wide thead,.wide tbody{display:block}.wide thead{display:none}.wide tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid #dddcd3;padding:14px 0}.wide td{padding:0;border:none;text-align:left;white-space:normal}.wide td::before{content:attr(data-name);font-size:11px;color:#526158;display:block}.wide td:first-child{grid-column:1/-1;font-weight:bold}.wide .money i{display:none}.wide td:first-child::before{display:none}}
 @media(max-width:480px){header{padding:14px 0}header svg{width:144px}nav{font-size:12px;gap:8px}body{font-size:14px}button,select{padding:7px 9px;font-size:13px}article{padding:13px}small,article small{font-size:12px}td,th{font-size:12px;padding:11px 3px}.heading{padding-top:20px}h2{font-size:18px}.pair section{padding:13px}.line{font-size:13px}.line b{font-size:12px}}
 </style><link rel="stylesheet" href="./navigation.css?v=layout2">
-<script defer src="./navigation.js?v=layout2"></script>
+<script defer src="./navigation.js?v=labels3"></script>
 </head><body><main>
 <ps-navigation data-page="insights" data-lang="ja"></ps-navigation>
 <div class="heading"><div><h1 id="title"></h1><small id="range"></small></div><div class="actions"><select id="mode" aria-label="Data"></select><button id="refresh"></button><button id="csv">CSV ↓</button></div></div>
@@ -90,7 +90,8 @@ const labels=()=>({channel:t('流入元','Source'),campaign:t('キャンペー�
 const groups={channel:['direct','social','email','other'],lang:['ja','en'],campaign:['guide','trio','none'],period:['week','month']};
 function controls(){
  document.documentElement.lang=en?'en':'ja';document.querySelector('ps-navigation').dataset.lang=en?'en':'ja';
- $('title').textContent=t('アクセスと注文の分析','Store insights');
+ $('title').textContent=t('ストア分析','Store insights');
+ document.title=$('title').textContent+' | Pouch & Shelf';
  $('mode').innerHTML=(offline?'':'<option value="live">'+t('この店舗の記録','This demo store')+'</option>')+'<option value="sample">'+t('シミュレーション','Simulated data')+'</option>';
  $('mode').value=sample?'sample':'live';$('mode').hidden=offline;
  $('refresh').textContent=t('再読込','Refresh');$('refresh').hidden=sample;
@@ -117,7 +118,7 @@ function draw(){
  const dates=filtered.map(s=>s.day).sort(),m=metrics(filtered);
  $('range').textContent=dates.length?dates[0]+' – '+dates.at(-1)+'  ·  JST':t('対象の訪問なし','No matching visits');
  $('csv').disabled=!filtered.length;
- if(!filtered.length){$('result').innerHTML=loading||failed?'':'<p class="empty">'+(group.length?t('条件に該当する訪問はありません。','No matching visits.'):t('商品一覧で商品を選び、店舗管理から戻って再読込してください。','Open the shop, explore a product, then return and refresh.'))+'</p>';return}
+ if(!filtered.length){$('result').innerHTML=loading||failed?'':'<p class="empty">'+(group.length?t('条件に該当する訪問はありません。','No matching visits.'):t('商品一覧で商品を選び、この画面に戻って「再読込」を押してください。','Open the shop, explore a product, then return and refresh.'))+'</p>';return}
  const l=labels();
  function compare(k){
  return '<section><h2>'+l[k]+'</h2>'+table([l[k],t('訪問','Visits'),t('購入率','Buy rate'),t('商品額','Value')],groups[k].map(v=>{const a=metrics(filtered.filter(s=>s[k]===v));return [l[v],a.n,pct(a.buyers,a.n),yen(a.revenue)]}))+'</section>';

@@ -119,7 +119,7 @@
         shop:t('商品一覧','Shop'), guide:t('選び方','Guide'), research:t('市場調査','Research'),
         pricing:t('品ぞろえと価格','Pricing'), project:t('制作事例','Case study'),
         development:t('開発工程','Development log'), faq:t('よくある質問','FAQ'),
-        orders:t('注文履歴','Orders'), store:t('店舗管理','Store desk'), insights:t('アクセス・注文分析','Store insights')
+        orders:t('注文履歴','Orders'), store:t('在庫・出荷管理','Store desk'), insights:t('ストア分析','Store insights')
       };
       paths.faq = paths.guide + '#faq';
       const urlFor = key => paths[key] || home + '#' + key;
@@ -183,10 +183,6 @@
       const note = this.footer.querySelector('.ps-foot-title p');
       if (page === 'project') {
         note.textContent = t('商品とAI生成のパッケージは架空です。実際の決済・配送はありません。操作はこのタブに保存されます。','Fictional products and AI-generated packaging. No payments or deliveries. Activity stays in this tab.');
-        const tech = document.createElement('p');
-        tech.className = 'ps-tech';
-        tech.textContent = t('ローカル版はNext.jsとPostgreSQLを使い、AndroidアプリはKotlin、Room、WorkManagerで実装しました。','The local build uses Next.js, PostgreSQL and a Kotlin Android app with Room and WorkManager.');
-        this.footer.querySelector('.ps-foot-base').before(tech);
       } else if (shop || page === 'insights') {
         note.textContent += t(' 閲覧・注文の集計はこのタブ内で行います。',' Views and orders are tallied in this tab.');
       }

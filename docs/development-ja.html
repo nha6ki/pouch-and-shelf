@@ -13,7 +13,7 @@
 <meta property="og:description" content="猫用ウェットフード6商品の予備調査から、日英ストア、Android棚卸し、公開前の不具合修正、GitHub Pagesでの公開までを、各版の検証記録からたどります。">
 <link rel="stylesheet" href="./development.css?v=3">
 <link rel="stylesheet" href="./navigation.css?v=layout2">
-<script defer src="./navigation.js?v=layout2"></script>
+<script defer src="./navigation.js?v=labels3"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">本文へ移動</a>
@@ -83,10 +83,10 @@
 <section id="storefront">
 <div class="version"><b>04</b>v0.7.0 – v0.10.0</div>
 <h2>食感ガイドから注文、取消までを追う</h2>
-<p>v0.7.0で架空の6商品にAI生成のパッケージ画像を付け、日英の商品名と容量を照合しました。v0.8.0では商品一覧、カート、注文履歴、店舗管理を分けました。商品詳細のテストは並列実行で時々タイムアウトしました。単独では2回とも24件が通り、以後は順番に実行しました。原因は未特定です。</p>
+<p>v0.7.0で架空の6商品にAI生成のパッケージ画像を付け、日英の商品名と容量を照合しました。v0.8.0では商品一覧、カート、注文履歴、在庫・出荷管理を別々の画面にしました。商品詳細のテストは並列実行で時々タイムアウトしました。単独では2回とも24件が通り、以後は順番に実行しました。原因は未特定です。</p>
 <p>v0.9.0では日英の食感ガイド、SNS画像4点、メール見本4点を制作しました。ガイドで食感を選ぶと、言語とカートの中身を保ってストアに戻れます。メールは見本の表示までを確認し、実配信は行っていません。</p>
 <p>v0.10.0で英語メール用のリンクからガイドを経由し、チキンを1袋注文しました。支払総額は338円、分析画面の商品注文額は送料を除く158円です。注文の応答を遮断して再試行しても計上は1回だけで、取消後は0円に戻りました。分析用の1,200訪問は別に用意した合成データです。</p>
-<p class="refs"><a href="./guide-ja.html">食感ガイド</a><a href="./insights.html?lang=ja">アクセス・注文分析</a></p>
+<p class="refs"><a href="./guide-ja.html">食感ガイド</a><a href="./insights.html?lang=ja">ストア分析</a></p>
 </section>
 <section id="testing">
 <div class="version"><b>05</b>v0.11.0 – v0.12.0</div>
@@ -100,9 +100,9 @@
 <div class="version"><b>06</b>2026年12月3日</div>
 <h2>公開デモでは、入荷後に古い記録を送る</h2>
 <p>開発版はNext.jsとPostgreSQLで在庫を管理し、Kotlinで作ったAndroidアプリが店舗APIと同期します。GitHub Pages版では操作を現在のタブ内に保存し、端末がなくても同期の遅れを試せるようにしました。実際の決済や配送はありません。</p>
-<p>公開デモでは、店舗管理でC-02を2袋と記録した後、同じロットに2袋入荷し、古い記録を同期します。店は4袋を維持したまま確認待ちにします。4袋と数え直すと販売を再開できます。先ほどの出荷試験とは逆に、実棚が増えた場面です。</p>
+<p>公開デモでは「在庫・出荷管理」でC-02を2袋と記録した後、同じロットに2袋入荷し、古い記録を同期します。店は4袋を維持したまま確認待ちにします。4袋と数え直すと販売を再開できます。先ほどの出荷試験とは逆に、実棚が増えた場面です。</p>
 <p>12月3日夜にストアと調査資料を公開し、日本語の制作事例、英語の市場調査、日英共通のナビゲーションを順に追加しました。公開リポジトリの履歴はブラウザ版から始まります。それ以前の工程は、当時の開発計画、各版の保存資料と試験ログから再構成しました。</p>
-<p class="refs"><a href="./?lang=ja#store">店舗管理を試す</a><a href="./project-ja.html">制作事例に戻る</a><a href="https://github.com/nha6ki/pouch-and-shelf/commits/main/">公開版の変更履歴</a></p>
+<p class="refs"><a href="./?lang=ja#store">在庫・出荷管理を試す</a><a href="./project-ja.html">制作事例に戻る</a><a href="https://github.com/nha6ki/pouch-and-shelf/commits/main/">公開版の変更履歴</a></p>
 </section></article></div></main>
 <footer><a href="https://nha6ki.github.io/projects/pouch-and-shelf/">Haruki Niwa · Pouch &amp; Shelf</a><a href="#top">先頭へ ↑</a></footer>
 </body></html>

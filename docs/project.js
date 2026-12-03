@@ -22,7 +22,7 @@ const replay=ja?[
 ];
 let view='cart',lang=ja?'ja':'en';
 function select(key,val){
- document.querySelectorAll('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===String(val))));
+ document.querySelectorAll('button[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===String(val))));
 }
 function render(){
  select('view',view);select('lang',lang);
@@ -43,9 +43,9 @@ function step(i){
  const viz=byId('stockviz');
  viz.replaceChildren(...Array.from({length:5},(_,k)=>{const p=document.createElement('span');p.className=k<sets?'valid':i===2&&k<n?'hold':'';return p}));
 }
-for(const b of document.querySelectorAll('[data-step]'))b.onclick=()=>step(Number(b.dataset.step));
-for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;render()};
-for(const b of document.querySelectorAll('[data-lang]'))b.onclick=()=>{lang=b.dataset.lang;render()};
+for(const b of document.querySelectorAll('button[data-step]'))b.onclick=()=>step(Number(b.dataset.step));
+for(const b of document.querySelectorAll('button[data-view]'))b.onclick=()=>{view=b.dataset.view;render()};
+for(const b of document.querySelectorAll('button[data-lang]'))b.onclick=()=>{lang=b.dataset.lang;render()};
 byId('expand').onclick=()=>{const wide=byId('wide');wide.src=byId('screen').src;wide.alt=byId('screen').alt;byId('zoom').showModal()};
 byId('zoom').onclick=e=>{if(e.target===byId('zoom'))byId('zoom').close()};
 step(2);render();

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://nha6ki.github.io/pouch-and-shelf/project-ja.html">
+<link rel="alternate" hreflang="en" href="https://nha6ki.github.io/pouch-and-shelf/project.html">
+<link rel="alternate" hreflang="ja" href="https://nha6ki.github.io/pouch-and-shelf/project-ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://nha6ki.github.io/pouch-and-shelf/shop-ja.jpg">
+<title>Pouch &amp; Shelf｜猫用ウェットフードの日英対応ストア制作事例｜Haruki Niwa</title>
+<meta name="description" content="国内36商品の価格調査をもとに、猫用ウェットフードの通販サイトを日英2言語で制作。単品とセットの在庫を一緒に管理する仕組みと、Androidで棚卸し中に出荷が起きたときの動作を紹介します。">
+<meta name="theme-color" content="#faf8f1">
+<link rel="stylesheet" href="./project.css?v=2">
+<script defer src="./project.js?v=2"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="wrap"><a class="author" href="https://nha6ki.github.io/">Haruki Niwa</a>
+<nav aria-label="制作事例の目次"><a href="#research">商品調査</a><a href="#storefront">ストア</a><a href="#inventory">在庫管理</a><a href="#testing">検証結果</a></nav>
+<div class="actions"><a class="language" lang="en" hreflang="en" href="./project.html">English</a><a class="pill small" href="./?lang=ja">デモを見る</a></div></header>
+<main id="main">
+<section class="hero wrap">
+<div class="lead">
+<div class="eyebrow"><i></i> ECサイト制作事例</div>
+<h1>Pouch &amp; Shelf</h1>
+<p class="subtitle">猫用ウェットフードの日英対応ストア</p>
+<p>サーモンのパウチが残り3袋なら、食べ比べセットを2つカートに入れた後、単品で買えるのはあと1袋です。注文や出荷、オフラインでの棚卸しが重なっても、単品とセットで同じ在庫を二重に数えない仕組みを作りました。</p>
+<div class="links"><a class="pill" href="./?lang=ja">ストアを試す</a><a class="line" href="#inventory">在庫の変化を見る</a></div>
+</div>
+<figure class="art"><img src="./shelf.webp" width="1536" height="1024" fetchpriority="high" alt="木の棚に並んだ黄色、青、赤のパウチを見つめる黒猫"></figure>
+</section>
+<dl class="facts wrap">
+<div><dt>担当範囲</dt><dd>市場調査、デザイン、開発、品質検証</dd></div>
+<div><dt>制作物</dt><dd>日英対応ストア、Android用棚卸しアプリ</dd></div>
+<div><dt>制作形態</dt><dd>個人制作のデモ</dd></div>
+</dl>
+<section class="wrap block split" id="research">
+<div><div class="eyebrow">商品調査</div>
+<h2>食感の違う3種類を、<br>なぜ同じ価格に？</h2>
+<p>国内で販売されている猫用ウェットフード36商品について、延べ47件の掲載価格を比較しました。ある販売店では、ロイヤルカナンのグレービー、ゼリー、ローフの3種類が同じ容量・価格で並んでいました。この品ぞろえを参考に、小容量の食べ比べセットを企画しました。</p>
+<p>デモでは3種類とも1袋55g・158円に設定し、3袋セットは単品でそろえるより24円安い450円にしました。各商品は味も食感も異なるため、購入記録だけでは、どちらが選ぶ決め手になったかまでは分かりません。</p>
+<a class="line" href="./launch-brief.html#ja">品ぞろえと価格の決め方を見る</a></div>
+<figure class="plot">
+<figcaption>同じまぐろのパウチを3店舗で比較</figcaption>
+<p>銀のスプーン 総合栄養食 まぐろ（55g）<br>2026年12月3日調査</p>
+<div class="bar"><span>サンドラッグ</span><div><i style="width:64%"></i></div><b>128円</b></div>
+<div class="bar"><span>ビバムサシ</span><div><i style="width:64.5%"></i></div><b>129円</b></div>
+<div class="bar"><span>あにまるキャンパス</span><div><i style="width:90%"></i></div><b>180円</b></div>
+<div class="bar concept"><span>デモの設定価格</span><div><i style="width:79%"></i></div><b>158円</b></div>
+<p class="note">緑は各店の掲載価格（税込・送料別）、黄色はデモ用に設定した架空の55g商品の価格です。</p>
+<a class="line" href="./market-research.html#panel">店舗別の価格と出典を見る</a>
+</figure>
+</section>
+<section class="show" id="storefront"><div class="wrap block">
+<div class="eyebrow">ストアとアクセス解析</div>
+<h2>言語を変えても、カートはそのまま</h2>
+<p class="intro">商品一覧、カート、注文分析の画面を日本語と英語で見比べられます。ストアで言語を切り替えても、カートの数量と円建ての合計金額は変わりません。</p>
+<div class="tools"><div class="modes" role="group" aria-label="表示する画面">
+<button data-view="shop" aria-pressed="false">商品一覧</button><button data-view="cart" aria-pressed="true">カート</button><button data-view="insights" aria-pressed="false">注文分析</button>
+</div><div class="locales" role="group" aria-label="画像内の言語"><button data-lang="ja" aria-pressed="true">日本語</button><button data-lang="en" lang="en" aria-pressed="false">English</button></div></div>
+<div class="gallery">
+<figure><button id="expand" aria-label="画面を拡大する"><img id="screen" width="1280" height="720" src="./cart-ja.jpg" alt="日本語版のカートにサーモン単品1袋と食べ比べセット2組が入った状態"></button><figcaption>ローカル版 v0.12 の画面です。画像を選ぶと拡大できます。</figcaption></figure>
+<div class="caption" aria-live="polite"><h3 id="view-title">残り3袋をどう分けるか</h3>
+<p id="view-description">食べ比べセット2組と単品1袋をカートに入れると、サーモンの在庫3袋を使い切り、どちらの数量も増やせなくなります。送料180円は注文ごとに1回だけかかり、商品代金1,058円と合わせて合計1,238円です。</p>
+<a class="line" id="try-view" href="./?lang=ja">ストアで同じ組み合わせを試す</a></div></div>
+<dialog id="zoom" aria-label="画面の拡大表示"><form method="dialog"><button>閉じる</button></form><img id="wide" alt=""></dialog>
+</div></section>
+<section id="inventory" class="wrap block">
+<div class="eyebrow">Androidでの棚卸し</div>
+<div class="story"><h2>棚卸しの記録を送る前に、<br>出荷があったら？</h2>
+<p>Pixel 7のエミュレーターをオフラインにして、サーモンのロットC-02を4袋と記録しました。その後、店舗がC-01とC-02から1袋ずつ出荷。ここで端末の記録をそのまま反映すると、出荷済みの1袋が帳簿上の在庫に戻ってしまいます。</p></div>
+<div class="replay">
+<div class="events" role="group" aria-label="棚卸しテストの各時点を表示">
+<button data-step="0" aria-pressed="false">端末に仮保存</button>
+<button data-step="1" aria-pressed="false">2袋を出荷</button>
+<button data-step="2" aria-pressed="true">記録を同期</button>
+<button data-step="3" aria-pressed="false">再計数を反映</button>
+</div>
+<div class="outcome" aria-live="polite">
+<div class="numbers"><div><span>C-02の在庫（袋）</span><strong id="onhand">3</strong></div><div><span>販売可能なセット数</span><strong id="sets">0</strong></div></div>
+<div id="stockviz" aria-hidden="true"></div>
+<h3 id="decision">再計数まで販売を一時停止</h3>
+<p id="why">棚卸しの後に出荷があったため、店舗はC-02の在庫を3袋のまま保ち、新規注文への引き当てを止めます。C-01も空なので、販売できるセットは一時的に0組になります。</p>
+</div></div>
+<p class="note">上の図はAndroidアプリ v0.6.0の検証記録に基づいています。ブラウザ版では「店舗管理」で棚卸しの仮保存後に入荷を登録すると、同様の競合を試せます。</p>
+<a class="line" href="./?lang=ja#store">オフライン棚卸しを試す</a>
+</section>
+<section class="wrap block split proof" id="testing">
+<div><div class="eyebrow">品質検証</div><h2>検証したこと</h2>
+<p>注文完了の応答が届かずに再送しても注文は1件だけになること、キャンセルすると確保済みの在庫が戻ること、注文分析では商品代金に送料を含めないことを確認しました。</p>
+<p>Androidエミュレーターでは、オフラインでのアプリ再起動、同じ記録の再同期、棚卸しと出荷の競合を検証しました。カメラ権限を拒否した後の手入力、印刷したQRコードの実機での読み取り、文字を拡大したときの操作性は未確認です。</p></div>
+<div><h3>ローカル環境でのテスト結果</h3>
+<dl class="results"><div><dt>Node.js テスト</dt><dd>26件合格</dd></div><div><dt>Chromium テストスイート</dt><dd>8件合格</dd></div><div><dt>Android JVM テスト</dt><dd>4件合格</dd></div></dl>
+<p class="note">2026年12月3日、Web版 v0.12.0とAndroidアプリ v0.6.1で実施。別途、Androidアプリ v0.6.0を使ったエミュレーターでの検証は9件合格、3件未確認でした。</p><a class="line" href="./stock-events.csv" download>8時点の在庫記録をダウンロード（CSV）</a></div>
+</section>
+<section class="end"><div class="wrap"><div><h2>残り3袋で試してみる</h2><p>食べ比べセットを2組、サーモンの単品を1袋カートに入れてください。次に単品を取り除き、どの商品の数量を増やせるようになるか確かめてみてください。</p></div><div class="links"><a class="pill" href="./?lang=ja">日本語で試す</a><a class="line" lang="en" href="./?lang=en">Open in English</a></div></div></section>
+</main>
+<footer class="wrap"><p>ブラウザ版の操作記録は開いているタブ内に保存されます。ローカル版はNext.jsとPostgreSQLを使い、AndroidアプリはKotlin、Room、WorkManagerで実装しました。商品とAIで生成したパッケージは架空のものです。実際の決済や配送はありません。</p><a class="line" href="#top">先頭へ</a><a class="line" href="https://github.com/nha6ki/pouch-and-shelf">GitHub</a></footer>
+</body></html>

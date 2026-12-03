@@ -1,0 +1,148 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Pouch &amp; Shelf | Store insights</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4eb;color:#222d28;font:15px/1.5 system-ui,"Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1200px;margin:auto;padding:0 4% 56px}header,nav,.toolbar,.line,.heading,.actions,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #c8c9bd}header svg{width:218px;display:block}button,select{font:inherit;cursor:pointer;padding:8px 14px;border-radius:10px;border:1px solid #ced0c3;background:#fffef9;color:inherit;font-size:14px;min-height:40px}button:hover{border-color:#233d33}a{color:inherit;text-underline-offset:4px}
+h1,h2,p{margin:0}h1{font:700 clamp(29px,4vw,46px)/1.22 Georgia,serif;letter-spacing:-.04em}h2{font-size:20px;letter-spacing:-.025em}small,.muted,th,label{color:#58655e;font-size:13px;font-weight:500}.heading{padding:30px 0 18px}.heading small{display:block;margin-top:7px}.toolbar{justify-content:flex-start;gap:12px;padding:18px 0}.toolbar select{display:block;margin-top:3px;max-width:100%}.toolbar button{align-self:end}#mode{font-weight:700;background:#234636;color:white}#notice{padding:12px 16px;border-radius:10px;background:#dbeade;font-size:14px}#notice.demo{background:#ffe3a0;color:#593c15}
+.cards,.pair{display:grid;gap:16px;margin:0 0 16px}.cards{grid-template-columns:repeat(4,1fr)}.pair{grid-template-columns:1fr 1fr}
+article,section,details{background:#fffef9;border:1px solid #e1e0d7;border-radius:17px;padding:22px;min-width:0}article strong{display:block;font:700 clamp(25px,3vw,38px)/1.45 Georgia,serif;letter-spacing:-.04em}article:first-child{background:#214638;color:white}article:first-child small{color:#deebe0}article small{display:block}
+.line{margin-top:18px;gap:5px}.track{height:12px;border-radius:4px;background:#efeee5;margin-top:6px;overflow:hidden}.track i{display:block;height:100%;background:#35705f;border-radius:4px}.track.f1 i{background:#568f78}.track.f2 i{background:#93ad80}.track.f3 i{background:#f1b239}.line b{font-size:14px}
+table{width:100%;border-collapse:collapse;margin:10px 0}td,th{padding:12px 6px;text-align:right;border-bottom:1px solid #e7e6dd;white-space:nowrap}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}th{font-size:12px}td{font-size:14px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:9px}.money{position:relative;font-weight:bold}.money i{position:absolute;height:4px;bottom:-6px;right:0;background:#e6b241;border-radius:5px}.muted{margin:10px 0 0}.tables{overflow:auto}.wide{margin-bottom:16px}.wide td{padding-block:15px}summary{cursor:pointer;font-weight:700}details p,details li{margin:12px 0;max-width:82ch}ol{padding-left:20px}.empty{padding:16px 0;font-weight:600}.actions{gap:8px}#reset{background:transparent}#csv{background:#242e28;color:white}.legend{justify-content:flex-start;gap:8px;margin:8px 0}button:disabled{opacity:.5}#headline{margin-top:3px;font-weight:600}
+@media(max-width:850px){.cards{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.cards,.pair{gap:10px}.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:9px}.toolbar label{min-width:0}.toolbar select{width:100%}.toolbar button{grid-column:span 2}header svg{width:170px}section,article,details{padding:16px}.wide table,.wide thead,.wide tbody{display:block}.wide thead{display:none}.wide tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid #dddcd3;padding:14px 0}.wide td{padding:0;border:none;text-align:left;white-space:normal}.wide td::before{content:attr(data-name);font-size:11px;color:#526158;display:block}.wide td:first-child{grid-column:1/-1;font-weight:bold}.wide .money i{display:none}.wide td:first-child::before{display:none}}
+@media(max-width:480px){header{padding:14px 0}header svg{width:144px}nav{font-size:12px;gap:8px}body{font-size:14px}button,select{padding:7px 9px;font-size:13px}article{padding:13px}small,article small{font-size:12px}td,th{font-size:12px;padding:11px 3px}.heading{padding-top:20px}h2{font-size:18px}.pair section{padding:13px}.line{font-size:13px}.line b{font-size:12px}}
+</style></head><body><main>
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.12 76" fill="#231d18"><title>Pouch &amp; Shelf</title><path d="M10 37 9 6Q9 1 13 4L34 19Q47 16 57 19L79 4Q83 2 82 7L80 37C98 85-8 85 10 37Z"/><g fill="#fff9ec"><ellipse cx="34" cy="42" rx="7" ry="9"/><ellipse cx="58" cy="42" rx="7" ry="9"/><path d="M42 54h8l-4 4Z"/></g><circle cx="37" cy="40" r="4"/><circle cx="61" cy="40" r="4"/><g transform="translate(99 59) scale(.032 -.032)"><path transform="translate(0)" d="M871 944Q871 1104 811.5 1167.5Q752 1231 602 1231H523V636H606Q745 636 808.0 706.0Q871 776 871 944ZM523 526V100L746 73V0H48V73L207 100V1242L35 1268V1341H626Q911 1341 1052.0 1245.5Q1193 1150 1193 946Q1193 526 703 526Z"/><path transform="translate(1186)" d="M946 475Q946 222 837.5 101.0Q729 -20 506 -20Q290 -20 184.0 102.5Q78 225 78 475Q78 724 185.5 844.5Q293 965 514 965Q737 965 841.5 840.5Q946 716 946 475ZM653 475Q653 695 620.5 779.5Q588 864 508 864Q431 864 401.0 783.0Q371 702 371 475Q371 244 401.5 162.0Q432 80 508 80Q587 80 620.0 166.5Q653 253 653 475Z"/><path transform="translate(2145)" d="M705 82 637 47Q497 -25 385 -25Q125 -25 125 252V850L31 874V940H414V291Q414 207 449.5 160.0Q485 113 551 113Q627 113 703 147V850L617 874V940H992V90L1084 66V0H719Z"/><path transform="translate(3219)" d="M858 57Q813 21 733.5 1.0Q654 -19 570 -19Q319 -19 194.5 102.0Q70 223 70 472Q70 627 126.5 737.5Q183 848 288.0 906.5Q393 965 532 965Q672 965 837 930V652H765L723 817Q689 842 656.0 852.0Q623 862 569 862Q510 862 462.0 815.0Q414 768 387.5 682.5Q361 597 361 478Q361 277 423.5 191.0Q486 105 622 105Q760 105 858 134Z"/><path transform="translate(4063)" d="M436 1014Q436 948 430 858L499 893Q641 965 754 965Q1014 965 1014 688V90L1108 66V0H641V66L725 90V649Q725 733 689.5 780.0Q654 827 588 827Q512 827 436 793V90L522 66V0H55V66L147 90V1331L51 1355V1421H436Z"/><path transform="translate(5137)" d=""/><path transform="translate(5584)" d="M1043 1073Q1043 997 1013.0 941.0Q983 885 926.5 842.5Q870 800 752 753L1132 410Q1183 541 1191 717L1080 743V807H1557V743L1447 717L1420 626Q1359 420 1270 286L1490 88L1606 63V0H1222L1103 110Q927 -20 660 -20Q385 -20 251.5 74.0Q118 168 118 356Q118 452 153.0 523.5Q188 595 249.5 646.5Q311 698 430 745Q304 890 304 1067Q304 1206 402.0 1284.0Q500 1362 681 1362Q856 1362 949.5 1288.0Q1043 1214 1043 1073ZM660 86Q868 86 999 206L522 650Q454 604 424.0 535.0Q394 466 394 367Q394 224 465.0 155.0Q536 86 660 86ZM554 1089Q554 1025 575.5 969.5Q597 914 661 844Q737 885 765.0 940.0Q793 995 793 1089Q793 1262 681 1262Q613 1262 583.5 1218.5Q554 1175 554 1089Z"/><path transform="translate(7225)" d=""/><path transform="translate(7672)" d="M109 411H197L242 196Q284 147 369.0 114.0Q454 81 545 81Q832 81 832 317Q832 391 777.5 442.0Q723 493 606 533Q434 590 358.5 625.5Q283 661 231.0 709.0Q179 757 148.0 825.5Q117 894 117 994Q117 1171 237.5 1263.5Q358 1356 590 1356Q758 1356 962 1313V994H873L828 1178Q726 1252 590 1252Q467 1252 401.0 1206.5Q335 1161 335 1067Q335 1000 390.0 952.5Q445 905 562 868Q791 793 876.5 737.5Q962 682 1007.0 600.0Q1052 518 1052 407Q1052 -20 549 -20Q434 -20 314.5 -0.5Q195 19 109 51Z"/><path transform="translate(8746)" d="M436 1014Q436 948 430 858L499 893Q641 965 754 965Q1014 965 1014 688V90L1108 66V0H641V66L725 90V649Q725 733 689.5 780.0Q654 827 588 827Q512 827 436 793V90L522 66V0H55V66L147 90V1331L51 1355V1421H436Z"/><path transform="translate(9820)" d="M494 963Q685 963 770.5 861.0Q856 759 856 544V462H363V446Q363 297 387.0 234.0Q411 171 465.0 138.0Q519 105 613 105Q701 105 835 134V57Q780 24 692.5 2.5Q605 -19 522 -19Q291 -19 180.5 101.5Q70 222 70 475Q70 721 175.5 842.0Q281 963 494 963ZM483 862Q423 862 393.5 797.0Q364 732 364 567H582Q582 701 573.0 755.5Q564 810 542.5 836.0Q521 862 483 862Z"/><path transform="translate(10664)" d="M431 90 534 66V0H40V66L142 90V1331L46 1355V1421H431Z"/><path transform="translate(11168)" d="M157 836H15V905L157 944V1045Q157 1237 255.0 1339.5Q353 1442 536 1442Q635 1442 702 1423V1199H638L609 1308Q585 1332 546 1332Q446 1332 446 1077V940H637V836H446V90L599 66V0H55V66L157 90Z"/></g></svg><nav><a id="back"></a><button id="switchLang"></button></nav></header>
+<div class="heading"><div><h1 id="title"></h1><small id="range"></small></div><div class="actions"><select id="mode" aria-label="Data"></select><button id="refresh"></button><button id="csv">CSV ↓</button></div></div>
+<div id="notice" role="status"></div>
+<div class="toolbar" id="filters"></div>
+<div id="result"></div>
+<details id="methods"></details><details id="plan" style="margin-top:12px"></details>
+</main><script>// Rows arrive in event order. Each visit belongs to its first recorded day and entry language.
+function visits(rows){
+ const map=new Map();
+ for(const e of rows){
+  if(!map.has(e.v))map.set(e.v,{v:e.v,day:e.day,channel:e.channel,campaign:e.campaign,lang:e.lang,orders:[],views:new Set(),converted:new Set(),added:new Set(),stage:0,cancelled:0,revenue:0});
+  const s=map.get(e.v);
+  if(e.kind==="visit")s.stage=Math.max(1,s.stage);
+  if(e.kind==="view")s.views.add(e.sku);
+  if(e.kind==="add"){s.added.add(e.sku);if(s.stage===1)s.stage=2}
+  if(e.kind==="review"&&s.stage===2)s.stage=3;
+  if(e.kind!=="order")continue;
+  if(e.status==="cancelled"){s.cancelled++;continue}
+  if(!["open","shipped"].includes(e.status)||!Array.isArray(e.lines))continue;
+  s.orders.push(e.lines);
+  if(s.stage===3)s.stage=4;
+  for(const line of e.lines){
+   s.revenue+=line.quantity*line.unitPrice;
+   if(s.views.has(line.key))s.converted.add(line.key);
+  }
+ }
+ return [...map.values()];
+}
+function metrics(group){
+ const sum=f=>group.reduce((n,s)=>n+f(s),0);
+ return {n:group.length,buyers:sum(s=>Number(!!s.orders.length)),orders:sum(s=>s.orders.length),cancelled:sum(s=>s.cancelled),revenue:sum(s=>s.revenue),funnel:[1,2,3,4].map(k=>sum(s=>Number(s.stage>=k)))};
+}
+function products(group,keys){
+ return keys.map(key=>{
+ let views=0,added=0,buyers=0,qty=0,revenue=0;
+ for(const s of group){
+  views+=Number(s.views.has(key));added+=Number(s.added.has(key));buyers+=Number(s.converted.has(key));
+  for(const lines of s.orders)for(const l of lines)if(l.key===key){qty+=l.quantity;revenue+=l.quantity*l.unitPrice}
+ }
+ return {key,views,added,buyers,qty,revenue};
+ }).sort((a,b)=>b.revenue-a.revenue);
+}
+function simulate(catalog){
+ let seed=891; const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const keys=Object.keys(catalog),rows=[];
+ for(let v=1;v<=1200;v++){
+  const channel=rand()<.4?"direct":rand()<.58?"social":"email",lang=rand()<.68?"ja":"en";
+  const campaign=channel==="direct"?"none":rand()<.5?"guide":"trio";
+  const day="2026-11-"+String(1+Math.floor(rand()*30)).padStart(2,"0");
+  const push=(kind,more={})=>rows.push({v,day,channel,lang,campaign,kind,...more});
+  const sku=rand()<(campaign==="trio"?.55:.19)?"set":keys[Math.floor(rand()*6)];
+  push("visit");
+  if(sku!=="set"&&rand()<.78)push("view",{sku});
+  if(rand()>.40)continue;
+  push("add",{sku});
+  if(rand()>.61)continue;
+  push("review");
+  if(rand()>(channel==="email"?.62:.44))continue;
+  const lines=[{key:sku,quantity:rand()<.29?2:1,unitPrice:catalog[sku].price}];
+  push("order",{lines,status:rand()<.08?"cancelled":"shipped"});
+ }
+ return rows;
+}
+
+function readTab(){
+ const state=JSON.parse(sessionStorage.getItem('ps-browser-v1')||'{"events":[],"orders":[]}');
+ return state.events.map(e=>{if(e.kind!=='order')return e;const o=state.orders.find(o=>o.id===e.id);return {...e,lines:o?.receipt.lines,status:o?.status}})
+}
+const catalog={"A":{"names":["チキン","Chicken"],"price":158,"color":"#e8ad14"},"B":{"names":["ツナ","Tuna"],"price":158,"color":"#77bde8"},"C":{"names":["サーモン","Salmon"],"price":158,"color":"#ff8064"},"D":{"names":["かつお","Bonito"],"price":128,"color":"#66b47d"},"E":{"names":["チキン＆ツナ","Chicken & tuna"],"price":138,"color":"#cd8abe"},"F":{"names":["まぐろ＆しらす","Tuna & whitebait"],"price":198,"color":"#62bcb9"},"set":{"names":["3種セット","Tasting trio"],"price":450,"color":"#253f34"}};
+const $=id=>document.getElementById(id),offline=location.protocol==='file:';
+let en=new URLSearchParams(location.search).get('lang')==='en',sample=offline,group=[],filtered=[],loading=false,failed=false,seq=0;
+const t=(a,b)=>en?b:a, yen=n=>'¥'+Math.round(n).toLocaleString('en-US'), pct=(a,b)=>b?(a*100/b).toFixed(1)+'%':'—';
+const filters={channel:'all',campaign:'all',lang:'all',period:'all'};
+const labels=()=>({channel:t('流入元','Source'),campaign:t('キャンペーン','Campaign'),lang:t('初回の表示言語','Entry language'),period:t('訪問開始日','Visit start'),all:t('すべて','All'),direct:t('指定なし','Untagged'),email:t('メール','Email'),social:t('SNS','Social'),other:t('その他','Other'),guide:t('選び方','Guide'),trio:t('セット','Trio'),none:t('指定なし','Untagged'),ja:t('日本語','Japanese'),en:t('英語','English'),week:t('直近7日','Last 7 days'),month:t('直近30日','Last 30 days')});
+const groups={channel:['direct','social','email','other'],lang:['ja','en'],campaign:['guide','trio','none'],period:['week','month']};
+function controls(){
+ document.documentElement.lang=en?'en':'ja';$('switchLang').textContent=t('English','日本語');
+ $('title').textContent=t('アクセスと注文の分析','Store insights');
+ $('back').hidden=offline;$('back').textContent=t('店舗管理','Store desk');$('back').href='./?lang='+t('ja','en')+'#store';
+ $('mode').innerHTML=(offline?'':'<option value="live">'+t('この店舗の記録','This demo store')+'</option>')+'<option value="sample">'+t('シミュレーション','Simulated data')+'</option>';
+ $('mode').value=sample?'sample':'live';$('mode').hidden=offline;
+ $('refresh').textContent=t('再読込','Refresh');$('refresh').hidden=sample;
+ const l=labels();
+ $('filters').innerHTML=Object.keys(filters).map(k=>'<label>'+l[k]+'<select id="'+k+'">'+['all',...groups[k]].map(v=>'<option value="'+v+'" '+(v===filters[k]?'selected':'')+'>'+l[v]+'</option>').join('')+'</select></label>').join('')+'<button id="reset">'+t('リセット','Reset')+'</button>';
+ for(const k in filters)$(k).onchange=()=>{filters[k]=$(k).value;draw()};
+ $('reset').onclick=()=>{for(const k in filters)filters[k]='all';controls();draw()};
+ $('methods').innerHTML='<summary>'+t('指標の読み方と集計範囲','Definitions and scope')+'</summary>'+t(
+ '<p>訪問はこのデモ内のタブ単位の識別子で集計します。同じタブでの再読込は重複しません。別のタブやブラウザで同じ人が複数回数えられる場合があります。表示言語と流入元は最初の記録時に固定します。ガイドだけを開いて離脱した人は含みません。</p><p>購入率は、取消を除く注文がある訪問数 ÷ 訪問数。注文額は注文時の税込商品小計で、出荷待ちを含み、送料と取消分を除きます。セットは1点として数え、単品には加算しません。金額はすべてデモ用です。</p><p>ファネルは一覧→追加→確認→注文の順に到達した訪問のみを集計します。詳細を開かずに追加できます。詳細後購入率は同じ商品を詳細閲覧後に注文した訪問数 ÷ 詳細閲覧訪問数。詳細画面のないセットは対象外です。分母が0のときは「—」です。</p><p>日付は初回記録の日付（日本時間）で絞り込み、その訪問に属する後日の注文も含めます。直近は実測の場合は本日、サンプルは2026年11月30日まで。端末側のイベント欠落や順序のずれで、ファネルの注文到達数と購入訪問数が異なることがあります。</p>',
+ '<p>One visit represents a tab-scoped identifier in this demo, not a unique person. Reloading keeps the same visit. Entry language and first source stay fixed. Guide-only traffic is excluded.</p><p>Purchase rate divides visits with a valid order by all visits. Merchandise includes tax and open orders, excluding cancelled orders and shipping. A trio counts as one item. All amounts are for demonstration only.</p><p>The funnel requires the steps in order. Detail views are optional. View-to-buy counts visits buying the same item after its detail view, divided by visits viewing it. The trio has no detail view. A dash indicates no denominator.</p><p>Filters use the first recorded day in Japan and include later events in that visit. Periods end today for live records or on 30 Nov 2026 for simulated data. Missed or out-of-order events can cause funnel completions to differ from purchasing visits.</p>');
+ $('plan').innerHTML='<summary>'+t('A/Bテスト計画　·　未実施','A/B test plan · Not started')+'</summary>'+t(
+ '<p>仮説は、セットのボタンに税込価格を明記すると、価格を確認しやすくなり、セットのカート追加率が上がることです。</p><ol><li>A「セットをカートに追加」／ B「450円でセットを追加」。価格、画像、ボタン位置は共通です。</li><li>最初にセットが購入可能な商品一覧を表示した訪問を対象に、言語別に1対1で無作為に割り付け、再訪時にも同じ表示を維持します。</li><li>主指標は割付後30分以内のセット追加訪問数 ÷ 割付訪問数。補助指標は購入率、訪問当たり商品額、取消率です。</li><li>開始前に割付・露出イベントの記録を追加し、A/Aテストで検証します。仮に基準10%、検出差2ポイント、両側5%、検出力80%なら、独立2群の正規近似で各群約3,840訪問。実測の基準値で再計算し、必要数と最低14日間をともに満たした時点で1回だけ判定します。</li><li>差の95%信頼区間が0をまたぐ場合は結論を保留。購入率が低下した場合も採用を保留します。サンプルデータは判定に使いません。</li></ol>',
+ '<p>Hypothesis: showing the tax-inclusive price on the button increases trio adds.</p><ol><li>A “Add trio to cart” versus B “Add trio for ¥450”. Keep placement, image and price fixed.</li><li>Randomize eligible visits 1:1 within entry language on first in-stock exposure. Persist the assignment.</li><li>Primary outcome: visits adding the trio within 30 minutes divided by assigned visits. Monitor purchase rate, merchandise per visit and cancellations.</li><li>Instrument assignments and exposures first and validate with A/A. Assuming 10% versus 12%, two-sided 5% and 80% power, the independent two-group normal approximation gives about 3,840 visits per arm. Recalculate from observed baseline before launch. Analyze once after both the sample target and 14 days are reached.</li><li>Hold if the 95% interval includes zero or purchase rate declines. Never use simulated data to decide.</li></ol>');
+}
+function table(head,rows){
+ return '<div class="tables"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td data-name="'+head[i]+'">'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function draw(){
+ $('notice').className=sample?'demo':'';
+ $('notice').textContent=loading?t('記録を取得中…','Loading…'):failed?t('記録を取得できません。店舗を開いてから再読込してください。','Open the store first, then refresh.'):sample?t('架空の1,200訪問を使った操作見本です。実際の集客・売上実績ではありません。','Simulated example with 1,200 fictional visits. These are not observed sales or traffic.'):t('このデモ店舗の操作記録のみ。テスト注文に実際の決済はありません。','Activity in this demo store only. No payments are collected.');
+ const end=sample?'2026-11-30':new Date(Date.now()+32400000).toISOString().slice(0,10);
+ const days={week:7,month:30}[filters.period];
+ filtered=group.filter(s=>Object.keys(filters).every(k=>k==='period'||filters[k]==='all'||s[k]===filters[k])&&(!days||(Date.parse(end)-Date.parse(s.day)<days*86400000&&s.day<=end)));
+ const dates=filtered.map(s=>s.day).sort(),m=metrics(filtered);
+ $('range').textContent=dates.length?dates[0]+' – '+dates.at(-1)+'  ·  JST':t('対象の訪問なし','No matching visits');
+ $('csv').disabled=!filtered.length;
+ if(!filtered.length){$('result').innerHTML=loading||failed?'':'<p class="empty">'+(group.length?t('条件に該当する訪問はありません。','No matching visits.'):t('商品一覧で商品を選び、店舗管理から戻って再読込してください。','Open the shop, explore a product, then return and refresh.'))+'</p>';return}
+ const l=labels();
+ function compare(k){
+ return '<section><h2>'+l[k]+'</h2>'+table([l[k],t('訪問','Visits'),t('購入率','Buy rate'),t('商品額','Value')],groups[k].map(v=>{const a=metrics(filtered.filter(s=>s[k]===v));return [l[v],a.n,pct(a.buyers,a.n),yen(a.revenue)]}))+'</section>';
+ }
+ const cards=[[t('商品注文額','Merchandise'),yen(m.revenue),t('送料・取消を除く','Excl. shipping & cancellations')],[t('訪問数','Visits'),m.n.toLocaleString('en-US'),t('購入あり ','With orders ')+m.buyers],[t('購入率','Purchase rate'),pct(m.buyers,m.n),m.buyers+' / '+m.n],[t('有効注文','Valid orders'),m.orders,t('取消 ','Cancelled ')+m.cancelled]];
+ const stages=[t('商品一覧','Shop'),t('カート追加','Add to cart'),t('注文確認','Review'),t('注文完了','Order')];
+ const items=products(filtered,Object.keys(catalog));
+ const bars=m.funnel.map((n,i)=>'<div class="line"><span>'+stages[i]+'</span><b>'+n+' · '+pct(n,m.funnel[0])+'</b></div><div class="track f'+i+'"><i style="width:'+(100*n/(m.funnel[0]||1))+'%"></i></div>').join('');
+ const drop=m.funnel.slice(1).map((n,i)=>m.funnel[i]-n),mx=Math.max(...drop),ix=drop.indexOf(mx);
+ const note=mx?t('最多の離脱区間　','Largest drop  ')+stages[ix]+' → '+stages[ix+1]+t('（'+mx+'訪問）',' ('+mx+' visits)'):t('各段階の割合は商品一覧の訪問数が基準です。','Percentages use shop visits as the baseline.');
+ $('result').innerHTML='<div class="cards">'+cards.map(([k,n,h])=>'<article><small>'+k+'</small><strong>'+n+'</strong><small>'+h+'</small></article>').join('')+'</div><div class="pair"><section><h2>'+t('購入ファネル','Purchase funnel')+'</h2>'+bars+'<p class="muted">'+note+'</p></section>'+compare('channel')+'</div><div class="pair">'+compare('lang')+compare('campaign')+'</div><section class="wide"><h2>'+t('商品別の動き','Product performance')+'</h2>'+table([t('商品','Product'),t('詳細閲覧','Views'),t('追加訪問','Adds'),t('詳細後購入率','View-to-buy'),t('販売点数','Units'),t('商品額','Value')],items.map(o=>{
+ const c=catalog[o.key];return ['<span class="dot" style="background:'+c.color+'"></span>'+c.names[Number(en)],o.key==='set'?'—':o.views,o.added,pct(o.buyers,o.views),o.qty,'<div class="money">'+yen(o.revenue)+'<i style="width:'+100*o.revenue/(items[0].revenue||1)+'%"></i></div>'];
+ }))+'<p class="muted">'+t('閲覧・追加は商品ごとの訪問数。セットは単品と分けて集計しています。','Views and adds count distinct visits per product. Trios are separate from singles.')+'</p></section>';
+}
+async function load(){
+ const id=++seq;failed=false;group=[];loading=true;controls();draw();
+ try{
+ const rows=sample?simulate(catalog):readTab();
+ if(id===seq)group=visits(rows);
+ }catch{if(id===seq)failed=true}finally{if(id===seq){loading=false;draw()}}
+}
+$('mode').onchange=()=>{sample=$('mode').value==='sample';for(const k in filters) filters[k]='all';load()};
+$('refresh').onclick=load;$('switchLang').onclick=()=>{en=!en;controls();draw()};
+$('csv').onclick=()=>{
+ const rows=[['dataset','first_day_jst','source','campaign','entry_language','stage','orders','cancelled','merchandise_jpy','viewed','added','units_A','units_B','units_C','units_D','units_E','units_F','units_set'],...filtered.map(s=>[sample?'SIMULATED':'DEMO_STORE',s.day,s.channel,s.campaign,s.lang,s.stage,s.orders.length,s.cancelled,s.revenue,[...s.views].join('|'),[...s.added].join('|'),...products([s],Object.keys(catalog)).sort((a,b)=>a.key.localeCompare(b.key)).map(p=>p.qty)])];
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=(sample?'simulated':'demo-store')+'-visits.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+load();
+</script></body></html>

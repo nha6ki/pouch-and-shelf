@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://nha6ki.github.io/pouch-and-shelf/project.html">
+<meta property="og:image" content="https://nha6ki.github.io/pouch-and-shelf/shop-en.jpg">
+<title>Pouch &amp; Shelf — A Bilingual Cat Food Store for Japan | Haruki Niwa</title>
+<meta name="description" content="How Haruki Niwa built a bilingual shop, connected single pouches and tasting sets to the same inventory, and tested offline stock counts on Android.">
+<meta name="theme-color" content="#faf8f1">
+<link rel="stylesheet" href="./project.css">
+<script defer src="./project.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to case study</a>
+<header class="wrap"><a class="author" href="https://nha6ki.github.io/">Haruki Niwa</a>
+<nav aria-label="Case study"><a href="#research">Research</a><a href="#storefront">Storefront</a><a href="#inventory">Inventory</a><a href="#testing">Testing</a></nav>
+<a class="pill small" href="./?lang=en">Open demo</a></header>
+<main id="main">
+<section class="hero wrap">
+<div class="lead">
+<div class="eyebrow"><i></i> E-commerce case study</div>
+<h1>Pouch &amp; Shelf</h1>
+<p class="subtitle">A bilingual cat food store for Japan</p>
+<p>I built a shop where customers can buy the same salmon pouch on its own or in a tasting set. The challenge was keeping both offers accurate while orders, shipments and offline counts changed the stock.</p>
+<div class="links"><a class="pill" href="./?lang=en">Try the store</a><a class="line" href="#inventory">See the stock test</a></div>
+</div>
+<figure class="art"><img src="./shelf.webp" width="1536" height="1024" fetchpriority="high" alt="A black cat looking at yellow, blue and red Pouch &amp; Shelf packets on a wooden shelf"></figure>
+</section>
+<dl class="facts wrap">
+<div><dt>My role</dt><dd>Research, design, development and QA</dd></div>
+<div><dt>Deliverables</dt><dd>Japanese and English store, Android stocktake app</dd></div>
+<div><dt>Project type</dt><dd>Independent portfolio project</dd></div>
+</dl>
+<section class="wrap block split" id="research">
+<div><div class="eyebrow">Product research</div>
+<h2>Why three textures<br> at one price?</h2>
+<p>I compared 47 retail listings for 36 wet cat food products in Japan. At one retailer, three Royal Canin recipes came in gravy, jelly and loaf at the same price and weight. I used that structure for a smaller tasting set.</p>
+<p>Each fictional pouch weighs 55 g and costs ¥158. The trio costs ¥450, saving ¥24 over three singles. Both flavour and texture change between pouches, so purchases alone cannot tell me which mattered more.</p>
+<a class="line" href="./launch-brief.html#en">Read the pricing brief</a></div>
+<figure class="plot">
+<figcaption>One 55 g tuna pouch, three retailers</figcaption>
+<p>Gin no Spoon · Japan · 3 December 2026</p>
+<div class="bar"><span>Sundrug</span><div><i style="width:64%"></i></div><b>¥128</b></div>
+<div class="bar"><span>Viva Musashi</span><div><i style="width:64.5%"></i></div><b>¥129</b></div>
+<div class="bar"><span>Animal Campus</span><div><i style="width:90%"></i></div><b>¥180</b></div>
+<div class="bar concept"><span>Demo price</span><div><i style="width:79%"></i></div><b>¥158</b></div>
+<p class="note">The gold bar shows my proposed price for a fictional 55 g pouch. The other three are observed shelf prices, including tax and excluding delivery.</p>
+<a class="line" href="./market-research.html#panel">View the retail evidence (Japanese)</a>
+</figure>
+</section>
+<section class="show" id="storefront"><div class="wrap block">
+<div class="eyebrow">Storefront and analytics</div>
+<h2>One cart in two languages</h2>
+<p class="intro">Switch languages to compare the same screen. The cart keeps its quantities, and the order total stays in yen.</p>
+<div class="tools"><div class="modes" role="group" aria-label="Screen">
+<button data-view="shop" aria-pressed="false">Shop</button><button data-view="cart" aria-pressed="true">Cart</button><button data-view="insights" aria-pressed="false">Analytics</button>
+</div><div class="locales" role="group" aria-label="Screenshot language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="ja" lang="ja" aria-pressed="false">日本語</button></div></div>
+<div class="gallery">
+<figure><button id="expand" aria-label="Enlarge screenshot"><img id="screen" width="1280" height="720" src="./cart-en.jpg" alt="English cart with one salmon and two tasting trios"></button><figcaption>Local store v0.12 · Select the image to enlarge</figcaption></figure>
+<div class="caption" aria-live="polite"><h3 id="view-title">Where the last pouch goes</h3>
+<p id="view-description">Two trios and one single use all three salmon pouches. Both increase buttons are disabled. The cart adds ¥180 shipping once, bringing ¥1,058 of merchandise to ¥1,238.</p>
+<a class="line" id="try-view" href="./?lang=en">Build this cart in the demo</a></div></div>
+<dialog id="zoom" aria-label="Full screenshot"><form method="dialog"><button>Close</button></form><img id="wide" alt=""></dialog>
+</div></section>
+<section id="inventory" class="wrap block">
+<div class="eyebrow">Android stocktake</div>
+<div class="story"><h2>What if the shelf changes<br> before the phone reconnects?</h2>
+<p>In a Pixel 7 emulator test, I counted four salmon pouches in lot C-02 while offline. The shop then shipped two pouches, one from each lot. Applying my old count would have added a pouch that was already gone.</p></div>
+<div class="replay">
+<div class="events" role="group" aria-label="Replay the recorded stock test">
+<button data-step="0" aria-pressed="false">Count saved offline</button>
+<button data-step="1" aria-pressed="false">Order shipped</button>
+<button data-step="2" aria-pressed="true">Late count received</button>
+<button data-step="3" aria-pressed="false">Recount accepted</button>
+</div>
+<div class="outcome" aria-live="polite">
+<div class="numbers"><div><span>On hand · C-02</span><strong id="onhand">3</strong></div><div><span>Trios available</span><strong id="sets">0</strong></div></div>
+<div id="stockviz" aria-hidden="true"></div>
+<h3 id="decision">The store holds the lot for review.</h3>
+<p id="why">The lot changed after the count. The store keeps three on hand and pauses new reservations. With no other salmon available, the trio is temporarily unavailable.</p>
+</div></div>
+<p class="note">Replay of the recorded Android v0.6.0 test. The browser demo lets you simulate a similar conflict under Store desk, by receiving new stock.</p>
+<a class="line" href="./?lang=en#store">Try an offline count</a>
+</section>
+<section class="wrap block split proof" id="testing">
+<div><div class="eyebrow">Verification</div><h2>What I tested</h2>
+<p>I checked that retrying an order after losing its confirmation creates a single order, that cancellation releases reserved stock, and that the dashboard excludes shipping from merchandise value.</p>
+<p>The Android emulator run covered offline restart, duplicate sync and a conflicting count. I still need to check manual entry after camera access is denied, scanning a printed QR code and using large text on a device.</p></div>
+<div><h3>Local test results</h3>
+<dl class="results"><div><dt>Node.js tests</dt><dd>26 passed</dd></div><div><dt>Chromium suites</dt><dd>8 passed</dd></div><div><dt>Android JVM tests</dt><dd>4 passed</dd></div></dl>
+<p class="note">Web v0.12.0 and Android v0.6.1 · 3 December 2026. The separate emulator run used Android app v0.6.0 and had nine passes and three untested checks.</p><a class="line" href="./stock-events.csv" download>Download the eight stock observations (CSV)</a></div>
+</section>
+<section class="end"><div class="wrap"><div><h2>Try the last three pouches</h2><p>Add two tasting trios and one salmon. Then remove the single and see which options become available again.</p></div><div class="links"><a class="pill" href="./?lang=en">Open in English</a><a class="line" lang="ja" href="./?lang=ja">日本語で試す</a></div></div></section>
+</main>
+<footer class="wrap"><p>The browser demo keeps test activity in the current tab. The local build uses Next.js, PostgreSQL and a Kotlin Android app with Room and WorkManager. Products and AI-generated packaging are fictional. No payment or delivery takes place.</p><a class="line" href="#top">Back to top</a><a class="line" href="https://github.com/nha6ki/pouch-and-shelf">GitHub</a></footer>
+</body></html>

@@ -1,0 +1,9 @@
+event,c02_on_hand,c02_reserved,available_trios,c02_revision,review_required,counts_applied,review_events
+Initial stock,2,0,3,1,False,0,0
+Offline after restart,2,0,3,1,False,0,0
+First sync,4,0,5,2,False,1,0
+Repeat sync,4,0,5,2,False,1,0
+Before shipment,4,0,5,2,False,1,0
+After shipment,3,0,3,4,False,1,0
+Late count held,3,0,0,5,True,1,1
+Recount accepted,3,0,3,6,False,2,1

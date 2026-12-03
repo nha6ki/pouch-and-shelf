@@ -546,7 +546,7 @@ export default function Page() {
       <footer>
         <span>{text("閲覧・注文の集計はこのタブ内で行います。","Views and orders are tallied in this tab.")}</span>
         <span>{text("デモストア · 架空の商品を使用しています。","Demo store · Fictional products.")}</span>
-        <a href="./project.html">{text("制作事例（英語）","Project case study")}</a>
+        <a href={en?"./project.html":"./project-ja.html"}>{text("制作事例","Project case study")}</a>
         <a href={guide+"#faq"}>{text("よくある質問","FAQ")}</a>
         <a href="./market-research.html">{text("36商品の市場調査を見る", "Market research on 36 products (Japanese)")}</a>
         <p><a href={en?"./launch-brief.html#en":"./launch-brief.html#ja"}>{text("品ぞろえと価格の決定根拠（日英）", "Read the launch and pricing brief")}</a></p>

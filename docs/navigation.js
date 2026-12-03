@@ -74,7 +74,7 @@
         const target = this.dataset.lang === 'ja' ? 'en' : 'ja';
         a.hash = hash.startsWith('range-') ? 'range-' + target : target;
       } else {
-        a.hash = /^(sales|revision|history|panel|catalog|R\d\d|research|storefront|inventory|testing|six|faq|PS-[A-F])$/.test(hash) ? hash : '';
+        a.hash = /^(sales|revision|history|panel|catalog|R\d\d|research|storefront|inventory|testing|android|release|six|faq|PS-[A-F])$/.test(hash) ? hash : '';
       }
     }
     render() {
@@ -87,6 +87,7 @@
       const routes = locale => ({
         guide: './guide-' + locale + '.html',
         research: locale === 'ja' ? './market-research.html' : './market-research-en.html',
+        development: locale === 'ja' ? './development-ja.html' : './development.html',
         pricing: './launch-brief.html#' + locale,
         project: locale === 'ja' ? './project-ja.html' : './project.html',
         insights: './insights.html?lang=' + locale

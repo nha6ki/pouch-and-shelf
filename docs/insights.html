@@ -14,7 +14,6 @@ table{width:100%;border-collapse:collapse;margin:10px 0}td,th{padding:12px 6px;t
 <script defer src="./navigation.js?v=layout2"></script>
 </head><body><main>
 <ps-navigation data-page="insights" data-lang="ja"></ps-navigation>
-<div class="ps-index"><a id="back"></a></div>
 <div class="heading"><div><h1 id="title"></h1><small id="range"></small></div><div class="actions"><select id="mode" aria-label="Data"></select><button id="refresh"></button><button id="csv">CSV ↓</button></div></div>
 <div id="notice" role="status"></div>
 <div class="toolbar" id="filters"></div>
@@ -92,7 +91,6 @@ const groups={channel:['direct','social','email','other'],lang:['ja','en'],campa
 function controls(){
  document.documentElement.lang=en?'en':'ja';document.querySelector('ps-navigation').dataset.lang=en?'en':'ja';
  $('title').textContent=t('アクセスと注文の分析','Store insights');
- $('back').hidden=offline;$('back').textContent=t('← 店舗管理に戻る','← Back to store desk');$('back').href='./?lang='+t('ja','en')+'#store';
  $('mode').innerHTML=(offline?'':'<option value="live">'+t('この店舗の記録','This demo store')+'</option>')+'<option value="sample">'+t('シミュレーション','Simulated data')+'</option>';
  $('mode').value=sample?'sample':'live';$('mode').hidden=offline;
  $('refresh').textContent=t('再読込','Refresh');$('refresh').hidden=sample;

@@ -237,7 +237,6 @@ export default function Page() {
       <meta name="description" content={text("架空の猫用ウェットフード6種と食べ比べセットを比較できる日英デモストアです。決済・配送はありません。","Compare six wet cat food pouches and a tasting trio in this bilingual demo store for Japan. No payments or deliveries.")}/>
       <ps-navigation data-page={view} data-lang={en?"en":"ja"} data-count={String(count)}
         onpslanguage={switchLanguage} />
-      <div className="demoline"><span>{text("体験版　このタブのみで保存・決済なし","Demo · Saved in this tab only · No payment")}</span><button className="reset-demo" onClick={()=>startOver.current?.showModal()}>{text("最初から試す","Reset demo")}</button></div>
       <dialog ref={startOver} className="review" aria-labelledby="reset-heading">
        <h2 id="reset-heading">{text("最初から試しますか？","Start over?")}</h2>
        <p>{text("このタブのカート、注文、棚卸し記録、分析データを消去して、初期在庫に戻します。","Clear this tab’s cart, test orders, inventory changes and activity, and restore the starting stock.")}</p>
@@ -530,6 +529,7 @@ export default function Page() {
           ))
         )}
       </section>
+      <button className="reset-demo" onClick={()=>startOver.current?.showModal()}>{text("最初から試す","Reset demo")}</button>
       <footer>
         <span>{text("閲覧・注文の集計はこのタブ内で行います。","Views and orders are tallied in this tab.")}</span>
         <span>{text("デモストア · 架空の商品を使用しています。","Demo store · Fictional products.")}</span>

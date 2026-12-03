@@ -19,7 +19,7 @@ A bilingual cat food store for Japan. A tasting trio and a single salmon pouch d
 
 This repository contains the GitHub Pages edition. Products and AI-generated packaging are fictional. Nothing is charged or shipped. Test activity stays in session storage in the current tab. A duplicated tab may inherit an initial copy. The dashboard also has a separate simulated dataset. Delayed sync is simulated on one page. Loading the site requires a network connection.
 
-The case study includes screenshots and [eight recorded stock observations](docs/stock-events.csv) from the separate full-stack project. The Next.js server, PostgreSQL database and native Android app are not deployed here. The Japanese retail study is a historical price snapshot.
+The case study includes screenshots and [eight recorded stock observations in Google Sheets](https://docs.google.com/spreadsheets/d/1cHE8VE5aPhHtS6vRaxZ80y8CNq5o5ObW2O-l3tKa_28/edit?usp=sharing) from the separate full-stack project. The Next.js server, PostgreSQL database and native Android app are not deployed here. The Japanese retail study is a historical price snapshot.
 
 ## Run and edit
 

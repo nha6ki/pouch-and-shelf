@@ -235,21 +235,8 @@ export default function Page() {
     <main data-view={view}>
       <title>{names[view][Number(en)]+" | Pouch & Shelf"}</title>
       <meta name="description" content={text("架空の猫用ウェットフード6種と食べ比べセットを比較できる日英デモストアです。決済・配送はありません。","Compare six wet cat food pouches and a tasting trio in this bilingual demo store for Japan. No payments or deliveries.")}/>
-      <header>
-        <a href="#shop" className="brand"><img src="./logo.svg" alt="Pouch &amp; Shelf" /></a>
-        <nav aria-label={text("メニュー","Menu")}>
-          {[["shop",text("商品一覧","Shop")],["orders",text("注文履歴","Orders")],["store",text("店舗管理","Store desk")]].map(([id,label])=>
-            <a key={id} data-testid={"nav-"+id} href={"#"+id} aria-current={view===id?"page":undefined}>{label}</a>)}
-          <a href={guide} data-testid="guide">{text("選び方","Guide")}</a>
-        </nav>
-        <div className="header-actions">
-          <button className="lang" onClick={switchLanguage}>{text("English","日本語")}</button>
-          <a href="#cart" data-testid="nav-cart" aria-current={view==="cart"?"page":undefined}>
-            <svg width="18" height="20" viewBox="0 0 20 22" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 7h14l1 13H2zM6 9V5a4 4 0 0 1 8 0v4"/></svg>
-            {text("カート","Cart")} <b>{count}</b>
-          </a>
-        </div>
-      </header>
+      <ps-navigation data-page={view} data-lang={en?"en":"ja"} data-count={String(count)}
+        onpslanguage={switchLanguage} />
       <div className="demoline"><span>{text("体験版　このタブのみで保存・決済なし","Demo · Saved in this tab only · No payment")}</span><button className="reset-demo" onClick={()=>startOver.current?.showModal()}>{text("最初から試す","Reset demo")}</button></div>
       <dialog ref={startOver} className="review" aria-labelledby="reset-heading">
        <h2 id="reset-heading">{text("最初から試しますか？","Start over?")}</h2>

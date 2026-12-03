@@ -1,0 +1,43 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const ts=require((process.env.PS_MODULES||'./node_modules')+'/typescript');
+const cache={};
+function direct(name){
+ const out={};
+ const compiled=ts.transpileModule(fs.readFileSync('./'+name+'.ts','utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText;
+ new Function('exports','require',compiled)(out,key=>cache[key]);return out;
+}
+cache['./catalog']=direct('catalog');
+const {demoRequest}=direct('store');
+let memory=new Map();
+global.sessionStorage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};
+const get=async()=> (await demoRequest('/api/demo')).json();
+const post=async(action,key=crypto.randomUUID())=>(await demoRequest('/api/demo',{body:JSON.stringify({key,action,attribution:{visit:'test'}})})).json();
+(async()=>{
+ assert.equal((await get()).availableSets,3);
+ const order={kind:'order',cart:{C:1,set:2}};
+ let state=await post(order,'one');
+ assert.equal(state.availableSets,0);
+ assert.equal(state.orders[0].receipt.total,1238);
+ assert.deepEqual(state.orders[0].allocations.filter(a=>a.sku==='C').map(a=>a.qty),[1,2]);
+ assert.equal((await post(order,'one')).orders.length,1);
+ const before=await get();
+ assert.equal((await post({kind:'order',cart:{A:1,C:1}})).error,'shortage');
+ assert.deepEqual(await get(),before);
+ assert.equal((await post({kind:'cancel',order:'one'})).availableSets,3);
+ assert.equal((await post({kind:'ship',order:'one'})).error,'closed');
+ await post({kind:'order',cart:{C:2}},'two');
+ state=await post({kind:'ship',order:'two'});
+ assert.equal(state.rows[2].on_hand,1);
+ const lot={sku:'C',lot:'C-02'};
+ await post({kind:'saveCount',...lot,observed:1});
+ await post({kind:'receive',...lot,quantity:2,expiry:state.lots.find(l=>l.lot==='C-02').expiry});
+ state=await post({kind:'syncCount'});
+ assert.equal(state.availableSets,0);assert.equal(state.rows[2].on_hand,3);
+ await post({kind:'saveCount',...lot,observed:3});
+ state=await post({kind:'syncCount'});
+ assert.equal(state.availableSets,3);
+ const first=memory;memory=new Map();
+ assert.equal((await get()).orders.length,0);
+ memory=first;assert.equal((await get()).orders.length,2);
+ console.log('PASS shared inventory, pricing, lot allocation, duplicate prevention, rollback, cancel, shipment, count conflict, recount and separate stores');
+})().catch(e=>{console.error(e);process.exitCode=1});

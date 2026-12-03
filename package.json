@@ -1,0 +1,8 @@
+{
+  "name": "pouch-and-shelf",
+  "version": "0.14.0",
+  "private": true,
+  "scripts": {"build":"node compile.cjs","test":"node stock.cjs"},
+  "dependencies": {"react":"19.3.1","react-dom":"19.3.1","scheduler":"0.28.0"},
+  "devDependencies": {"typescript":"5.9.3"}
+}

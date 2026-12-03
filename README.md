@@ -4,6 +4,8 @@ A bilingual cat food store for Japan. A tasting trio and a single salmon pouch d
 
 [Store in English](https://nha6ki.github.io/pouch-and-shelf/?lang=en) · [日本語ストア](https://nha6ki.github.io/pouch-and-shelf/?lang=ja) · [制作事例](https://nha6ki.github.io/pouch-and-shelf/project-ja.html) · [Interactive case study](https://nha6ki.github.io/pouch-and-shelf/project.html)
 
+[Development log](https://nha6ki.github.io/pouch-and-shelf/development.html) · [開発工程](https://nha6ki.github.io/pouch-and-shelf/development-ja.html)
+
 ![Three tasting pouches in the English storefront](docs/shop-en.jpg)
 
 ## Try the last three pouches

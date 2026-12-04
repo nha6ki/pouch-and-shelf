@@ -63,8 +63,10 @@ async function run(browser) {
   await test('add-set').click();
   await test('add-set').click();
   const before = await page.getByText(/More trios you can add/).innerText();
+  await shot(page.locator('.trio-copy'),'capacity-before');
   await test('add-C').click();
   const after = await page.getByText(/More trios you can add/).innerText();
+  await shot(page.locator('.trio-copy'),'capacity-after');
   await go('cart');
   const en = await quantities();
   const total = await page.locator('.pricebreak strong').innerText();
@@ -76,7 +78,7 @@ async function run(browser) {
   await shot(page.locator('.cart-panel'),'cart-ja');
   await btn('English').click();
   await page.locator('.pricebreak strong').filter({hasText:'Order total'}).waitFor();
-  record('INV-01',{before,after,en,ja,total,jaTotal},{before:'More trios you can add: 1',after:'More trios you can add: 0',en:[2,1],ja:[2,1],total:'Order total ¥1,238',jaTotal:'注文合計 1,238円'},['cart-en','cart-ja']);
+  record('INV-01',{before,after,en,ja,total,jaTotal},{before:'More trios you can add: 1',after:'More trios you can add: 0',en:[2,1],ja:[2,1],total:'Order total ¥1,238',jaTotal:'注文合計 1,238円'},['capacity-before','capacity-after','cart-en','cart-ja']);
   const limited = [await btn('Tasting trio · Increase').isDisabled(),await btn('Salmon · Increase').isDisabled()];
   await btn('Salmon · Remove').click();
   const enabled = await btn('Tasting trio · Increase').isEnabled();
@@ -91,10 +93,16 @@ async function run(browser) {
   await submit();
   await shot(stock(),'reserved');
   record('INV-03',await salmon(),{onHand:3,excluded:'Reserved 3',available:0,trios:0},['reserved']);
+  const order = page.locator('.order');
+  const orderId = await order.locator('strong').first().innerText();
+  await order.getByText('Awaiting shipment',{exact:true}).waitFor();
+  await shot(order,'order-open');
   await btn('Cancel').click();
   await page.getByText('Cancelled',{exact:true}).waitFor();
+  assert.equal(await order.locator('strong').first().innerText(),orderId);
+  await shot(order,'order-cancelled');
   await shot(stock(),'cancelled');
-  record('INV-04',await salmon(),{onHand:3,excluded:'—',available:3,trios:3},['cancelled']);
+  record('INV-04',await salmon(),{onHand:3,excluded:'—',available:3,trios:3},['order-open','order-cancelled','reserved','cancelled']);
   await fresh('shop'); await test('add-C').click(); await go('cart'); await submit();
   const preShip = await salmon();
   await shot(stock(),'before-shipping');
@@ -112,29 +120,37 @@ async function run(browser) {
   await page.getByLabel('Pouches',{exact:true}).fill('2');
   await btn('Receive pouches').click();
   const received = await salmon();
+  await shot(stock().locator('table'),'received');
   await btn('Apply saved count').click();
   await count.getByText(/C-02 · 2 · Recount needed/).waitFor();
   const lot = stock().locator('.lot-list .lot-row').filter({hasText:'Salmon · C-02'});
   await stock().getByText('Stock by lot',{exact:true}).click();
   const batch = () => lot.locator('small').innerText();
+  const latestCount = count.locator('[aria-live] p').first();
+  await shot(latestCount,'count-stale');
+  await shot(lot,'lot-held');
   await shot(stock().locator('table'),'recount');
-  record('INV-06',[received,await salmon(),await batch()],[{onHand:5,excluded:'—',available:5,trios:5},{onHand:5,excluded:'Recount 4',available:1,trios:1},'On hand 4 ／ Held 0 ／ Available 0'],['recount']);
+  record('INV-06',[received,await salmon(),await batch()],[{onHand:5,excluded:'—',available:5,trios:5},{onHand:5,excluded:'Recount 4',available:1,trios:1},'On hand 4 ／ Held 0 ／ Available 0'],['received','recount','count-stale','lot-held']);
   await count.locator('input').fill('4'); await btn('Save draft count').click(); await btn('Apply saved count').click();
   await count.getByText(/C-02 · 4 · Applied/).waitFor();
+  await shot(latestCount,'count-applied');
+  await shot(lot,'lot-released');
   await shot(stock().locator('table'),'restored');
-  record('INV-07',[await salmon(),await batch()],[{onHand:5,excluded:'—',available:5,trios:5},'On hand 4 ／ Held 0 ／ Available 4'],['restored']);
+  record('INV-07',[await salmon(),await batch()],[{onHand:5,excluded:'—',available:5,trios:5},'On hand 4 ／ Held 0 ／ Available 4'],['recount','restored','count-applied','lot-released']);
   await fresh('store');
   const days=[];
   for(const time of ['2026-12-11T23:59:59+09:00','2026-12-12T00:00:00+09:00']){
     await page.clock.setFixedTime(new Date(time)); await page.reload(); await ready('store');
     await stock().getByText('Stock by lot',{exact:true}).click();
-    const status=await stock().locator('.lot-list .lot-row').filter({hasText:'Salmon · C-01'}).locator('span').innerText();
+    const expiringLot=stock().locator('.lot-list .lot-row').filter({hasText:'Salmon · C-01'});
+    const status=await expiringLot.locator('span').innerText();
+    await shot(expiringLot,days.length===0?'lot-in-date':'lot-expired');
     days.push({time,status,...await salmon()});
     await stock().getByText('Stock by lot',{exact:true}).click();
     await shot(stock(),days.length===1?'in-date':'expired');
   }
   record('INV-08',days,[{time:'2026-12-11T23:59:59+09:00',status:'2026-12-11 · In date',onHand:3,excluded:'—',available:3,trios:3},
-    {time:'2026-12-12T00:00:00+09:00',status:'2026-12-11 · Expired',onHand:3,excluded:'Expired 1',available:2,trios:2}],['in-date','expired']);
+    {time:'2026-12-12T00:00:00+09:00',status:'2026-12-11 · Expired',onHand:3,excluded:'Expired 1',available:2,trios:2}],['lot-in-date','lot-expired','in-date','expired']);
   assert.equal(checks.length,8);
   fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(report,null,2)+'\n');
 }

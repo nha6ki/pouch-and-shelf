@@ -13,9 +13,13 @@ global.sessionStorage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};
 const get=async()=> (await demoRequest('/api/demo')).json();
 const post=async(action,key=crypto.randomUUID())=>(await demoRequest('/api/demo',{body:JSON.stringify({key,action,attribution:{visit:'test'}})})).json();
 (async()=>{
- assert.equal((await get()).availableSets,3);
+ const initial=await get();
+ assert.equal(initial.availableSets,3);
+ assert.deepEqual(initial.rows.map(r=>[r.on_hand,r.available]),[[12,12],[8,8],[3,3],[6,6],[6,6],[4,4]]);
+ const breakdown=r=>[r.on_hand,r.held,r.expired,r.review,r.available];
  const order={kind:'order',cart:{C:1,set:2}};
  let state=await post(order,'one');
+ assert.deepEqual(breakdown(state.rows[2]),[3,3,0,0,0]);
  assert.equal(state.availableSets,0);
  assert.equal(state.orders[0].receipt.total,1238);
  assert.deepEqual(state.orders[0].allocations.filter(a=>a.sku==='C').map(a=>a.qty),[1,2]);
@@ -46,9 +50,27 @@ const post=async(action,key=crypto.randomUUID())=>(await demoRequest('/api/demo'
  assert.deepEqual([state.pending.observed,c02(state).on_hand],[2,4]);
  state=await post({kind:'syncCount'});
  assert.deepEqual([state.counts[0].result,c02(state).on_hand,c02(state).available],['stale',4,0]);
+ assert.deepEqual(breakdown(state.rows[2]),[5,0,0,4,1]);
  await post({kind:'saveCount',...lot,observed:4});
  state=await post({kind:'syncCount'});
  assert.deepEqual([state.counts[0].result,c02(state).on_hand,c02(state).available],['applied',4,4]);
+ // The expiry day is inclusive in Japan. A held pouch must not be deducted twice.
+ const now=Date.now;
+ try{
+  memory=new Map();
+  const start=Date.parse('2026-12-04T00:00:00+09:00');
+  Date.now=()=>start;
+  await get();
+  Date.now=()=>start+8*86400000-1;
+  state=await get();
+  assert.deepEqual(state.rows.slice(2,4).map(breakdown),[[3,0,0,0,3],[6,0,0,0,6]]);
+  await post({kind:'order',cart:{C:1}},'held');
+  Date.now=()=>start+8*86400000;
+  state=await get();
+  assert.deepEqual(state.rows.slice(2,4).map(breakdown),[[3,1,0,0,2],[6,0,1,0,5]]);
+  state=await post({kind:'cancel',order:'held'});
+  assert.deepEqual(breakdown(state.rows[2]),[3,0,1,0,2]);
+ }finally{Date.now=now}
  memory=first;assert.equal((await get()).orders.length,2);
- console.log('PASS shared inventory, pricing, lot allocation, duplicate prevention, rollback, cancel, shipment, count conflict, recount and separate stores');
+ console.log('PASS stock breakdown, expiry, shared inventory, pricing, lot allocation, duplicate prevention, rollback, cancel, shipment, count conflict, recount and separate stores');
 })().catch(e=>{console.error(e);process.exitCode=1});

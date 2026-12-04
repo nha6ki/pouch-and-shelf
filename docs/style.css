@@ -389,3 +389,16 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#4
 .intro aside,.pouch .stock-label,header nav a,.header-actions .lang{font-size:14px}
 header .brand img{height:auto}
 @media(max-width:600px){.counting p{font-size:15px}.header-actions a,.header-actions .lang{font-size:13px}.desk-grid>*{min-width:0}header nav a{font-size:13px}}
+.stock h2{margin-bottom:6px}
+.stock-guide{margin:0 0 12px;color:#605447;font-size:.9rem}
+.stock table th:nth-child(3),.stock-reasons{text-align:center}
+.stock-reasons{color:#827769}
+.stock-reasons span{display:block;width:fit-content;margin:3px auto;padding:2px 8px;border-radius:8px;background:#fff0ce;color:#70400c;font-size:.88em;font-weight:600}
+.stock tbody td:last-child{color:#275747;font-weight:700}
+@media(max-width:640px){
+  .stock table th:first-child{width:32%}
+  .stock table th:nth-child(2){width:15%}
+  .stock table th:nth-child(3){width:32%}
+  .stock-guide{font-size:clamp(11px,3.2vw,14px)}
+  .stock-reasons span{padding:2px 3px;font-size:inherit}
+}

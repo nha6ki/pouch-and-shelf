@@ -11,7 +11,7 @@ type Snapshot = {
   counts: {sku:Sku;lot:string;observed:number;prior:number;held:number;result:string}[];
   day: string; lots: Lot[]; movements: Movement[];
   cartScope: string;
-  rows: { sku: Sku; on_hand: number; held: number; available: number }[];
+  rows: { sku: Sku; on_hand: number; held: number; available: number; expired: number; review: number }[];
   availableSets: number;
   orders: { id: string; status: string; quantities: Partial<Record<Sku, number>>; receipt: Receipt | null; blocked: boolean; canReplace: boolean; allocations: Assignment[] }[];
 };
@@ -375,14 +375,15 @@ export default function Page() {
         ].map(([label,value])=><div key={label}><small>{label}</small><b>{value??"…"}</b></div>)}</div>
         <div className="desk-grid">
       <section className="stock">
-        <h2>{text("棚の在庫", "On the shelf")}</h2>
+        <h2>{text("商品別の在庫（袋）", "Stock by product (pouches)")}</h2>
+        <p className="stock-guide">{text("実棚 − 除外分 ＝ 有効在庫（今注文できる数）", "On hand − unavailable = available to order")}</p>
         <table>
           <thead>
             <tr>
               {[
                 text("商品", "Product"),
                 text("実棚", "On hand"),
-                text("引当済", "Reserved"),
+                text("除外分", "Unavailable"),
                 text("有効在庫", "Available"),
               ].map((v) => (
                 <th key={v}>{v}</th>
@@ -396,13 +397,18 @@ export default function Page() {
                   <small>{row.sku}</small> {samples[row.sku][Number(en)]}
                 </th>
                 <td>{row.on_hand}</td>
-                <td>{row.held}</td>
+                <td className="stock-reasons">
+                  {row.held > 0 && <span>{text("注文確保分 ", "Reserved ")}{row.held}{text("袋", "")}</span>}
+                  {row.expired > 0 && <span>{text("期限切れ ", "Expired ")}{row.expired}{text("袋", "")}</span>}
+                  {row.review > 0 && <span>{text("再計数中 ", "Recount ")}{row.review}{text("袋", "")}</span>}
+                  {row.on_hand === row.available && "—"}
+                </td>
                 <td>{row.available}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        <p className="note">{text("判定日（日本時間）","Inventory date (Japan time) ")}{data?.day} · {text("賞味期限当日まで販売・出荷できます。有効在庫は、実棚から引当済みの分と、期限切れ・再計数中のロットを除いた数です。","Pouches can be sold and shipped through their best-before date.")}</p>
+        <p className="note">{text("判定日（日本時間）","Inventory date (Japan time) ")}{data?.day} · {text("賞味期限当日まで販売・出荷できます。","Pouches can be sold and shipped through their best-before date.")}</p>
         <details className="lot-details counting"><summary>{text("棚卸しを試す","Try a stock count")}</summary>
           <p>{text("初期在庫で試す場合は、サーモンのC-02を2袋と仮保存します。「店舗の入荷」で同じロットに2袋追加してから「記録を反映」を押すと、入荷後の4袋を保ったまま再計数を求めます。4袋と数え直して仮保存し、もう一度反映してください。","Start with the initial stock. Save a count of 2 for salmon lot C-02. Under “Receive stock”, add 2 to that lot, then choose “Apply saved count”. The store keeps 4 and asks for a recount. Save and apply a fresh count of 4 to clear the hold.")}</p>
           {data?.pending?<><p role="status">{data.pending.lot} · {data.pending.observed} · {text("仮保存中","Draft")}</p>

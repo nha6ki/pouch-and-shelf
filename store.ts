@@ -2,7 +2,7 @@ import {skus,trio,pouchDemand,quote} from './catalog';
 const KEY='ps-browser-v1';
 const today=(offset=0)=>new Date(Date.now()+32400000+offset*86400000).toISOString().slice(0,10);
 function fresh(){
- const lots=[['A-01',14,12],['B-01',14,8],['C-01',0,1],['C-02',30,2],['D-00',-1,1],['D-01',14,5],['E-01',14,6],['F-01',14,4]]
+ const lots=[['A-01',14,12],['B-01',14,8],['C-01',7,1],['C-02',30,2],['D-00',7,1],['D-01',14,5],['E-01',14,6],['F-01',14,4]]
  .map(([lot,offset,on_hand])=>({sku:lot[0],lot,expiry:today(offset),on_hand,held:0,review:false,revision:1}));
  return {lots,orders:[],events:[],movements:[],counts:[],cartScope:crypto.randomUUID(),applied:[],pending:null};
 }
@@ -33,8 +33,13 @@ function refresh(s){
   l.available=l.expired||l.review?0:l.on_hand-l.held;
  }
  s.rows=skus.map(sku=>{
-  const r={sku,on_hand:0,held:0,available:0};
-  for(const l of s.lots.filter(l=>l.sku===sku))for(const k of ['on_hand','held','available'])r[k]+=l[k];
+  const r={sku,on_hand:0,held:0,available:0,expired:0,review:0};
+  for(const l of s.lots.filter(l=>l.sku===sku)){
+   for(const k of ['on_hand','held','available'])r[k]+=l[k];
+   // Count each unavailable pouch once, even when a reserved lot expires.
+   if(l.expired)r.expired+=l.on_hand-l.held;
+   else if(l.review)r.review+=l.on_hand-l.held;
+  }
   return r;
  });
  s.availableSets=Math.min(...s.rows.filter(r=>trio.includes(r.sku)).map(r=>r.available));

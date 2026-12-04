@@ -105,7 +105,7 @@ function readTab(){
 }
 const catalog={"A":{"names":["チキン","Chicken"],"price":158,"color":"#e8ad14"},"B":{"names":["ツナ","Tuna"],"price":158,"color":"#77bde8"},"C":{"names":["サーモン","Salmon"],"price":158,"color":"#ff8064"},"D":{"names":["かつお","Bonito"],"price":128,"color":"#66b47d"},"E":{"names":["チキン＆ツナ","Chicken & tuna"],"price":138,"color":"#cd8abe"},"F":{"names":["まぐろ＆しらす","Tuna & whitebait"],"price":198,"color":"#62bcb9"},"set":{"names":["3種セット","Tasting trio"],"price":450,"color":"#253f34"}};
 const $=id=>document.getElementById(id),offline=location.protocol==='file:';
-let en=new URLSearchParams(location.search).get('lang')==='en',sample=offline,group=[],filtered=[],loading=false,failed=false,seq=0;
+let en=new URLSearchParams(location.search).get('lang')==='en',sample=offline||new URLSearchParams(location.search).get('mode')==='sample',group=[],filtered=[],loading=false,failed=false,seq=0;
 const t=(a,b)=>en?b:a, yen=n=>'¥'+Math.round(n).toLocaleString('en-US'), pct=(a,b)=>b?(a*100/b).toFixed(1)+'%':'—';
 const filters={channel:'all',campaign:'all',lang:'all',period:'all'};
 const labels=()=>({channel:t('流入元','Source'),campaign:t('キャンペーン','Campaign'),lang:t('初回の表示言語','Entry language'),period:t('訪問開始日','Visit start'),all:t('すべて','All'),direct:t('指定なし','Untagged'),email:t('メール','Email'),social:t('SNS','Social'),other:t('その他','Other'),guide:t('選び方','Guide'),trio:t('セット','Trio'),none:t('指定なし','Untagged'),ja:t('日本語','Japanese'),en:t('英語','English'),week:t('直近7日','Last 7 days'),month:t('直近30日','Last 30 days')});
@@ -168,7 +168,11 @@ async function load(){
  if(id===seq)group=visits(rows);
  }catch{if(id===seq)failed=true}finally{if(id===seq){loading=false;draw()}}
 }
-$('mode').onchange=()=>{sample=$('mode').value==='sample';for(const k in filters) filters[k]='all';load()};
+$('mode').onchange=()=>{sample=$('mode').value==='sample';
+ const url=new URL(location.href);
+ if(sample)url.searchParams.set('mode','sample');else url.searchParams.delete('mode');
+ history.replaceState(history.state,'',url);
+ for(const k in filters) filters[k]='all';load()};
 $('refresh').onclick=load;document.querySelector('ps-navigation').addEventListener('pslanguage',()=>{
  en=!en;
  const url=new URL(location.href);

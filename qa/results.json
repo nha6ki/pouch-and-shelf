@@ -1,0 +1,311 @@
+{
+  "date": "2026-12-04",
+  "scope": "Local GitHub Pages build, desktop browser engines at two viewport sizes. No physical mobile devices.",
+  "screenshots": "https://nha6ki.github.io/projects/pouch-and-shelf/inventory-qa/",
+  "screenshotsScope": "Original Chromium evidence. Repeated runs produced the same expected and actual values.",
+  "runs": [
+    {
+      "engine": "chromium",
+      "browser": "149.0.7827.0",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "passed": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08"
+      ]
+    },
+    {
+      "engine": "chromium",
+      "browser": "149.0.7827.0",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passed": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08"
+      ]
+    },
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "passed": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08"
+      ]
+    },
+    {
+      "engine": "firefox",
+      "browser": "153.0",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passed": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08"
+      ]
+    }
+  ],
+  "pageChecks": [
+    "PASS chromium 149.0.7827.0 390 ja 10 views",
+    "PASS chromium 149.0.7827.0 390 en 10 views",
+    "PASS chromium 149.0.7827.0 1280 ja 10 views",
+    "PASS chromium 149.0.7827.0 1280 en 10 views",
+    "PASS firefox 153.0 390 ja 10 views",
+    "PASS firefox 153.0 390 en 10 views",
+    "PASS firefox 153.0 1280 ja 10 views",
+    "PASS firefox 153.0 1280 en 10 views"
+  ],
+  "playwright": "1.62.1",
+  "node": "v24.22.3",
+  "bundleSHA256": "4c0f84ef985e25729d05f4c5fcd4122cf2bebfe8e58fada85a57dc4812d2ae0c",
+  "timeZone": "Asia/Tokyo",
+  "initialClock": "2026-12-04T12:00:00+09:00",
+  "checks": [
+    {
+      "id": "INV-01",
+      "result": "PASS",
+      "expected": {
+        "before": "More trios you can add: 1",
+        "after": "More trios you can add: 0",
+        "en": [
+          2,
+          1
+        ],
+        "ja": [
+          2,
+          1
+        ],
+        "total": "Order total ¥1,238",
+        "jaTotal": "注文合計 1,238円"
+      },
+      "actual": {
+        "before": "More trios you can add: 1",
+        "after": "More trios you can add: 0",
+        "en": [
+          2,
+          1
+        ],
+        "ja": [
+          2,
+          1
+        ],
+        "total": "Order total ¥1,238",
+        "jaTotal": "注文合計 1,238円"
+      }
+    },
+    {
+      "id": "INV-02",
+      "result": "PASS",
+      "expected": {
+        "limited": [
+          true,
+          true
+        ],
+        "enabled": true,
+        "third": 3,
+        "limitAgain": true
+      },
+      "actual": {
+        "limited": [
+          true,
+          true
+        ],
+        "enabled": true,
+        "third": 3,
+        "limitAgain": true
+      }
+    },
+    {
+      "id": "INV-03",
+      "result": "PASS",
+      "expected": {
+        "onHand": 3,
+        "excluded": "Reserved 3",
+        "available": 0,
+        "trios": 0
+      },
+      "actual": {
+        "onHand": 3,
+        "excluded": "Reserved 3",
+        "available": 0,
+        "trios": 0
+      }
+    },
+    {
+      "id": "INV-04",
+      "result": "PASS",
+      "expected": {
+        "onHand": 3,
+        "excluded": "—",
+        "available": 3,
+        "trios": 3
+      },
+      "actual": {
+        "onHand": 3,
+        "excluded": "—",
+        "available": 3,
+        "trios": 3
+      }
+    },
+    {
+      "id": "INV-05",
+      "result": "PASS",
+      "expected": [
+        {
+          "onHand": 3,
+          "excluded": "Reserved 1",
+          "available": 2,
+          "trios": 2
+        },
+        {
+          "onHand": 2,
+          "excluded": "—",
+          "available": 2,
+          "trios": 2
+        }
+      ],
+      "actual": [
+        {
+          "onHand": 3,
+          "excluded": "Reserved 1",
+          "available": 2,
+          "trios": 2
+        },
+        {
+          "onHand": 2,
+          "excluded": "—",
+          "available": 2,
+          "trios": 2
+        }
+      ]
+    },
+    {
+      "id": "INV-06",
+      "result": "PASS",
+      "expected": [
+        {
+          "onHand": 5,
+          "excluded": "—",
+          "available": 5,
+          "trios": 5
+        },
+        {
+          "onHand": 5,
+          "excluded": "Recount 4",
+          "available": 1,
+          "trios": 1
+        },
+        "On hand 4 ／ Held 0 ／ Available 0"
+      ],
+      "actual": [
+        {
+          "onHand": 5,
+          "excluded": "—",
+          "available": 5,
+          "trios": 5
+        },
+        {
+          "onHand": 5,
+          "excluded": "Recount 4",
+          "available": 1,
+          "trios": 1
+        },
+        "On hand 4 ／ Held 0 ／ Available 0"
+      ]
+    },
+    {
+      "id": "INV-07",
+      "result": "PASS",
+      "expected": [
+        {
+          "onHand": 5,
+          "excluded": "—",
+          "available": 5,
+          "trios": 5
+        },
+        "On hand 4 ／ Held 0 ／ Available 4"
+      ],
+      "actual": [
+        {
+          "onHand": 5,
+          "excluded": "—",
+          "available": 5,
+          "trios": 5
+        },
+        "On hand 4 ／ Held 0 ／ Available 4"
+      ]
+    },
+    {
+      "id": "INV-08",
+      "result": "PASS",
+      "expected": [
+        {
+          "time": "2026-12-11T23:59:59+09:00",
+          "status": "2026-12-11 · In date",
+          "onHand": 3,
+          "excluded": "—",
+          "available": 3,
+          "trios": 3
+        },
+        {
+          "time": "2026-12-12T00:00:00+09:00",
+          "status": "2026-12-11 · Expired",
+          "onHand": 3,
+          "excluded": "Expired 1",
+          "available": 2,
+          "trios": 2
+        }
+      ],
+      "actual": [
+        {
+          "time": "2026-12-11T23:59:59+09:00",
+          "status": "2026-12-11 · In date",
+          "onHand": 3,
+          "excluded": "—",
+          "available": 3,
+          "trios": 3
+        },
+        {
+          "time": "2026-12-12T00:00:00+09:00",
+          "status": "2026-12-11 · Expired",
+          "onHand": 3,
+          "excluded": "Expired 1",
+          "available": 2,
+          "trios": 2
+        }
+      ]
+    }
+  ]
+}

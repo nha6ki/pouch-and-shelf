@@ -2,11 +2,11 @@ const byId=id=>document.getElementById(id);
 const ja=document.documentElement.lang==='ja';
 const screens=ja?{
  shop:['食感から商品を探す','選び方ガイドでは、6種類のパウチを食感別に紹介しています。グレービー、ゼリー、ローフのいずれかを選ぶと、表示言語を保ったまま該当商品だけをストアに表示します。','食感で選ぶガイドを見る','3種の食べ比べセットを紹介する商品一覧'],
- cart:['残り3袋をどう分けるか','食べ比べセット2組と単品1袋をカートに入れると、サーモンの在庫3袋を使い切り、どちらの数量も増やせなくなります。送料180円は注文ごとに1回だけかかり、商品代金1,058円と合わせて合計1,238円です。','ストアで同じ組み合わせを試す','サーモン単品1袋と食べ比べセット2組が入ったカート'],
+ cart:['残り3袋をどう分けるか','食べ比べセット2組とサーモン単品1袋をカートに入れると、サーモンの在庫3袋を使い切り、どちらの数量も増やせなくなります。送料180円は注文ごとに1回だけかかり、商品代金1,058円と合わせて合計1,238円です。','ストアで同じ組み合わせを試す','サーモン単品1袋と食べ比べセット2組が入ったカート'],
  insights:['訪問から注文までを追う','画像は架空の訪問1,200件を使い、購入に至るまでの流れを示しています。デモで「この店舗の記録」を選ぶと、注文をキャンセルしたときに商品代金の合計がどう変わるかを確認できます。','ストア分析を開く','架空の訪問1,200件を使った分析画面']
 }:{
  shop:['A choice of textures','The guide groups six pouches by texture. Selecting gravy, jelly or loaf returns shoppers to the filtered store in their chosen language.','Explore the texture guide','The three-pouch tasting set'],
- cart:['Where the last pouch goes','Two trios and one single use all three salmon pouches. Both increase buttons are disabled. The cart adds ¥180 shipping once, bringing ¥1,058 of merchandise to ¥1,238.','Build this cart in the demo','One salmon and two tasting trios in the cart'],
+ cart:['Where the last pouch goes','Two trios and a salmon single account for all three salmon pouches. Both increase buttons are disabled. The cart adds ¥180 shipping once, bringing ¥1,058 of merchandise to ¥1,238.','Build this cart in the demo','One salmon and two tasting trios in the cart'],
  insights:['Separating orders from visits','This screenshot uses 1,200 simulated visits to demonstrate the funnel. In the demo, choose the store’s own activity to check how cancelling an order changes merchandise value.','Open store insights','Analytics dashboard with 1,200 simulated visits']
 };
 const replay=ja?[
@@ -73,7 +73,7 @@ function render(){
  byId('view-title').textContent=title;
  byId('view-description').textContent=description;
  byId('try-view').textContent=label;
- byId('try-view').href=view==='shop'?'./guide-'+lang+'.html':(view==='insights'?'./insights.html':'./')+'?lang='+lang;
+ byId('try-view').href=view==='shop'?'./guide-'+lang+'.html':view==='insights'?'./insights.html?lang='+lang+'&mode=sample':'./?lang='+lang;
 }
 function step(i){
  select('step',i);

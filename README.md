@@ -32,3 +32,37 @@ With Node.js 24, run `npm ci`, `npm test`, then `npm run build` to regenerate th
 単品と食べ比べセットの在庫を共有する、架空の猫用ウェットフード店のWebアプリです。注文や入荷、棚卸しの操作は現在のタブに保存されます。実際の決済や配送はありません。「最初から試す」でデモの初期在庫に戻せます。
 
 [国内36商品の市場調査](https://nha6ki.github.io/pouch-and-shelf/market-research.html) · [価格と品ぞろえの根拠](https://nha6ki.github.io/pouch-and-shelf/launch-brief.html#ja)
+
+## Work samples
+
+- [Market research](https://nha6ki.github.io/projects/pouch-and-shelf/market-research/) — 47 dated offers for 36 products, with a price workbook.
+- [Store analytics](https://nha6ki.github.io/projects/pouch-and-shelf/store-analytics/) — 1,200 simulated visits, 119 valid orders and ¥35,332 of merchandise.
+- [Inventory QA](https://nha6ki.github.io/projects/pouch-and-shelf/inventory-qa/) — eight cases with expected results and screenshots.
+
+### Reproduce the dashboard
+
+Open [simulated data](https://nha6ki.github.io/pouch-and-shelf/insights.html?lang=en&mode=sample). The generator in `docs/insights.html` starts at seed 891. The probabilities are assumptions for this demo. No customer records or industry benchmarks were used. A visit has a 40% chance of adding an item, then a 61% chance of reaching review. After review, order probability is 62% for email traffic and 44% otherwise. Cancellation probability is 8%. Filtering by email gives 45 purchasing visits out of 312. The gap between channels is built into the model.
+
+ストア分析の[シミュレーション](https://nha6ki.github.io/pouch-and-shelf/insights.html?lang=ja&mode=sample)は、乱数のシードを891に固定して毎回同じ1,200件の訪問を作ります。確率はデモ用の仮定です。実際の訪問記録や他社の公開統計は使っていません。市場調査の価格は、調査日に確認した商品の掲載価格です。
+
+### Browser checks
+
+The root contains the TypeScript store, build script and Node.js stock tests. `docs/` contains the deployable site. `qa/` contains the Playwright scripts and [recorded results](qa/results.json). The browser scripts use local files by default. Run these commands from the repository root in a POSIX shell with Node.js 24.
+
+```sh
+npm ci
+npm test
+npm run build
+npm install --no-save --package-lock=false playwright@1.62.1
+npx playwright install chromium firefox
+node qa/site.cjs
+out=$(mktemp -d)
+echo "$out"
+for browser in chromium firefox; do
+  for width in 390 1280; do
+    BROWSER="$browser" WIDTH="$width" node qa/inventory.cjs "$out/$browser-$width" || exit 1
+  done
+done
+```
+
+The site check covers ten views in each language, including the menu, stock-count replay, analytics filters and CSV export. The inventory script records eight cases and 22 screenshots per run. It fixes the test clock in Japan time for repeatability. The two viewport sizes simulate narrow and wide screens in desktop browsers. Physical phones were outside the test scope. Browser versions can vary with the Playwright installation. Set `CHROMIUM_PATH` to use an existing Chromium binary.

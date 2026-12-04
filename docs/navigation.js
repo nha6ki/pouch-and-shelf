@@ -96,7 +96,7 @@
         const target = this.dataset.lang === 'ja' ? 'en' : 'ja';
         a.hash = hash.startsWith('range-') ? 'range-' + target : target;
       } else {
-        a.hash = /^(sales|revision|history|panel|catalog|R\d\d|research|storefront|inventory|testing|android|release|six|faq|PS-[A-F])$/.test(hash) ? hash : '';
+        a.hash = /^(sales|revision|history|panel|catalog|R\d\d|research|storefront|inventory|testing|android|release|published-tests|six|faq|PS-[A-F])$/.test(hash) ? hash : '';
       }
     }
     render() {

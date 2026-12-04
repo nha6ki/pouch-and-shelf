@@ -12,9 +12,9 @@
 <meta name="description" content="Explore a bilingual web store for Japan, from a study of 36 cat food products to shared inventory, order analytics and stock counts that account for new deliveries.">
 <meta name="theme-color" content="#faf8f1">
 <link rel="stylesheet" href="./project.css?v=web4">
-<script defer src="./project.js?v=web4"></script>
+<script defer src="./project.js?v=web5"></script>
 <link rel="stylesheet" href="./navigation.css?v=layout2">
-<script defer src="./navigation.js?v=labels3"></script>
+<script defer src="./navigation.js?v=labels4"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to case study</a>
@@ -26,7 +26,7 @@
 <div class="eyebrow"><i></i> E-commerce case study</div>
 <h1>Pouch &amp; Shelf</h1>
 <p class="subtitle">A bilingual cat food store for Japan</p>
-<p>I built a shop where customers can buy the same salmon pouch on its own or in a tasting set. I built a web app that tracks both offers against the same stock, from the cart through shipping.</p>
+<p>With three salmon pouches in stock, a shopper who adds two trios can add just one more salmon pouch. I built the store to track that shared stock from the cart through shipment.</p>
 <div class="links"><a class="pill" href="./?lang=en">Try the store</a><a class="line" href="#inventory">See the stock test</a></div>
 </div>
 <figure class="art"><img src="./shelf.webp" width="1536" height="1024" fetchpriority="high" alt="A black cat looking at yellow, blue and red Pouch &amp; Shelf packets on a wooden shelf"></figure>
@@ -88,11 +88,12 @@
 </section>
 <section class="wrap block split proof" id="testing">
 <div><div class="eyebrow">Verification</div><h2>Testing orders and inventory</h2>
-<p>Two trios and one single use the last three salmon pouches. I checked that the cart blocks both increase buttons and enables them again when the shopper removes the single.</p>
+<p>Two trios and one salmon single use the last three salmon pouches. I checked that the cart blocks both increase buttons and enables them again when the shopper removes the single.</p>
 <p>I verified that retrying an order after a lost confirmation creates only one order and that cancelling it before shipment releases the stock. Store insights reports ¥1,058 in merchandise, excluding ¥180 shipping.</p></div>
-<div><h3>Web app test results</h3>
-<dl class="results"><div><dt>Node.js tests</dt><dd>26 passed</dd></div><div><dt>Chromium suites</dt><dd>8 passed</dd></div></dl>
-<p class="note">These results cover the local web build of v0.12.0 on 3 December 2026. Browser tests ran in Chromium.</p><a class="line" href="./development.html#testing">Read about the cart fix before release</a></div>
+<div><h3>Inventory tests for the browser demo</h3>
+<dl class="results"><div><dt>Chromium</dt><dd>8 passed</dd></div><div><dt>Firefox</dt><dd>8 passed</dd></div></dl>
+<p class="note">On 4 December 2026, I ran the same eight cases at widths of 390 and 1280 pixels in each browser using the published store files locally.</p>
+<a class="line" href="https://nha6ki.github.io/projects/pouch-and-shelf/inventory-qa/">See the test results and screenshots</a></div>
 </section>
 <section class="end"><div class="wrap"><div><h2>Try the last three pouches</h2><p>Add two tasting trios and one salmon. Then remove the single and see which options become available again.</p></div><div class="links"><a class="pill" href="./?lang=en">Open in English</a><a class="line" lang="ja" href="./?lang=ja">日本語で試す</a></div></div></section>
 </main>

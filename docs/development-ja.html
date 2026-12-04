@@ -13,7 +13,7 @@
 <meta property="og:description" content="猫用ウェットフード6商品の予備調査から、日英ストア、在庫管理、公開前の不具合修正、GitHub Pagesでの公開までを、各版の検証記録からたどります。">
 <link rel="stylesheet" href="./development.css?v=3">
 <link rel="stylesheet" href="./navigation.css?v=layout2">
-<script defer src="./navigation.js?v=labels3"></script>
+<script defer src="./navigation.js?v=labels4"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">本文へ移動</a>
@@ -21,7 +21,7 @@
 <noscript><nav><a href="./project-ja.html">制作事例</a> · <a href="./development.html">English</a></nav></noscript>
 <main id="main">
 <div class="intro">
-<div><div class="kicker">開発記録　2026年12月2日〜3日</div>
+<div><div class="kicker">開発記録　2026年12月2日〜4日</div>
 <h1><span class="project-name" lang="en">Pouch &amp; Shelf</span><br>の開発工程</h1>
 <p>サーモンが残り3袋のとき、3種セットを2つと単品を1袋選んだら、どちらの追加ボタンも止まるはずです。最初に決めたこの在庫ルールが、公開直前のカートでは守られていませんでした。</p>
 </div>
@@ -35,6 +35,7 @@
 <a href="#storefront"><span>04</span>日英ストアと分析</a>
 <a href="#testing"><span>05</span>公開前の修正</a>
 <a href="#release"><span>06</span>デモ公開</a>
+<a href="#published-tests"><span>07</span>公開版の検証</a>
 </nav>
 <article>
 <section id="research">
@@ -99,7 +100,7 @@
 <p>注文確定時のデータベース検査は、セットと単品が使う袋数を合算していました。ところがv0.10.0の商品一覧とカートでは、セット2個とサーモン1袋を選んだ後も両方の数量を増やせました。</p>
 <p>v0.11.0では画面側でもセットを構成品に分け、単品と合わせて必要数を計算しました。3袋を使い切ると両方の追加ボタンが止まり、単品を削除すると再び追加できます。英語画面に残った日本語のタブ名も修正し、初回通信に失敗しても再読込で復帰できることを確認しました。</p>
 <figure><img loading="lazy" src="./cart-ja.jpg" alt="サーモンを3袋使い切った注文確認前のカート"><figcaption>セット2個とサーモン1袋で商品代金1,058円。送料180円を含む合計は1,238円。</figcaption></figure>
-<p>v0.12.0では検証手順をまとめ、ローカルで本番用ビルド、Nodeの26テスト、Chromiumの8スイートが通りました。比較表とWebコンテンツを再生成しても差分はありませんでした。ブラウザ試験はChromiumに限られます。</p>
+<p>v0.12.0では検証手順をまとめ、ローカルで本番用ビルド、Nodeの26テスト、Chromiumの8スイートが通りました。比較表とWebコンテンツを再生成しても差分はありませんでした。この時点のブラウザ試験はChromiumのみでした。</p>
 </section>
 <section id="release">
 <div class="version"><b>06</b>2026年12月3日</div>
@@ -108,6 +109,13 @@
 <p>「在庫・出荷管理」でサーモンのロットC-02を2袋と仮保存し、同じロットに2袋入荷します。入荷前の記録を反映しようとしても、帳簿は4袋のままです。4袋と数え直して記録を反映すると、このロットを再び注文に使えます。</p>
 <p>12月3日夜にストアと調査資料を公開し、日本語の制作事例、英語の市場調査、日英共通のナビゲーションを順に追加しました。公開リポジトリの履歴はブラウザ版から始まります。それ以前の工程は、当時の開発計画、各版の保存資料と試験ログから再構成しました。</p>
 <p class="refs"><a href="./?lang=ja#store">在庫・出荷管理を試す</a><a href="./project-ja.html">制作事例に戻る</a><a href="https://github.com/nha6ki/pouch-and-shelf/commits/main/">公開版の変更履歴</a></p>
+</section>
+<section id="published-tests">
+<div class="version"><b>07</b>2026年12月4日</div>
+<h2>単品とセットの在庫を2つのブラウザで確認する</h2>
+<p>公開版のファイルを使い、在庫の引き当て、注文取消、出荷、棚卸し、賞味期限の切り替わりなど8件を検証しました。ChromiumとFirefoxで画面幅を390pxと1280pxに設定し、どの条件でも8件すべてが合格しました。</p>
+<p>棚卸しでは、サーモン全体の5袋とロットC-02の4袋を分けて記録しました。再計数を待つ間に注文できるのはC-01の1袋だけです。C-02の4袋を確認すると、5袋すべてを注文できるようになります。</p>
+<p class="refs"><a href="https://nha6ki.github.io/projects/pouch-and-shelf/inventory-qa/">検証レポート（英語）</a><a href="https://github.com/nha6ki/pouch-and-shelf/tree/main/qa">テストコードと実行記録</a></p>
 </section></article></div></main>
 <footer><a href="https://nha6ki.github.io/projects/pouch-and-shelf/">Haruki Niwa · Pouch &amp; Shelf</a><a href="#top">先頭へ ↑</a></footer>
 </body></html>

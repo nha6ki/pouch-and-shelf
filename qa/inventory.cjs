@@ -1,8 +1,15 @@
 // Run from the repository root with Node.js 24 and Playwright 1.62.1.
 // npm install --no-save --package-lock=false playwright@1.62.1
-// npx playwright install chromium
+// npx playwright install chromium firefox
 // node qa/inventory.cjs /tmp/pouch-qa
-const { chromium } = require('playwright');
+// BROWSER=firefox WIDTH=390 node qa/inventory.cjs /tmp/pouch-qa-firefox
+const playwright = require('playwright');
+const engine = process.env.BROWSER || 'chromium';
+const width = Number(process.env.WIDTH || 1280);
+if (!['chromium','firefox'].includes(engine) || !Number.isInteger(width) || width<320) {
+  throw new Error('Use chromium or firefox and a viewport width of at least 320 pixels.');
+}
+const viewport = {width,height:width<768?844:900};
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -17,7 +24,7 @@ const shot = async (area, name) => {
   await area.screenshot({path:path.join(out, name+'.jpg'), quality:90, animations:'disabled'});
 };
 async function run(browser) {
-  const report = {browser:browser.version(), playwright:require('playwright/package.json').version,
+  const report = {engine,viewport,browser:browser.version(), playwright:require('playwright/package.json').version,
     node:process.version, bundleSHA256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'store.js'))).digest('hex'),
     timeZone:'Asia/Tokyo', initialClock:'2026-12-04T12:00:00+09:00', checks};
   const record = (id, actual, expected, images) => {
@@ -28,8 +35,8 @@ async function run(browser) {
   let page;
   async function fresh(view) {
     if(page) await page.close();
-    page = await browser.newPage({viewport:{width:1280,height:900},timezoneId:report.timeZone, locale:'en-US'});
-    page.setDefaultTimeout(5000);
+    page = await browser.newPage({viewport,timezoneId:report.timeZone, locale:'en-US'});
+    page.setDefaultTimeout(12000);
     await page.clock.setFixedTime(new Date(report.initialClock));
     // Use the checked-in static site as-is, with no external store or network service.
     await page.route('**/*', route => {
@@ -155,6 +162,6 @@ async function run(browser) {
   fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(report,null,2)+'\n');
 }
 (async()=>{
-  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined});
+  const browser = await playwright[engine].launch(engine==='chromium' ? {executablePath:process.env.CHROMIUM_PATH || undefined} : {});
   try { await run(browser); } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1});

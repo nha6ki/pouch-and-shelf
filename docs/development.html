@@ -13,7 +13,7 @@
 <meta property="og:description" content="Follow the first six retail listings through the inventory prototype, checkout fixes and the release of a bilingual store demo.">
 <link rel="stylesheet" href="./development.css?v=2">
 <link rel="stylesheet" href="./navigation.css?v=layout2">
-<script defer src="./navigation.js?v=labels3"></script>
+<script defer src="./navigation.js?v=labels4"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to article</a>
@@ -21,7 +21,7 @@
 <noscript><nav><a href="./project.html">Case study</a> · <a href="./development-ja.html">日本語</a></nav></noscript>
 <main id="main">
 <div class="intro">
-<div><div class="kicker">DEVELOPMENT LOG · 2–3 DEC 2026</div>
+<div><div class="kicker">DEVELOPMENT LOG · 2–4 DEC 2026</div>
 <h1>How I built<br>Pouch &amp; Shelf</h1>
 <p>With three salmon pouches left, adding two tasting sets and one single should stop shoppers from adding more of either. I designed the stock rules around that constraint. Just before release, I found the cart still let shoppers exceed it.</p>
 </div>
@@ -35,6 +35,7 @@
 <a href="#storefront"><span>04</span>Store & analytics</a>
 <a href="#testing"><span>05</span>Release checks</a>
 <a href="#release"><span>06</span>Publication</a>
+<a href="#published-tests"><span>07</span>Browser checks</a>
 </nav>
 <article>
 <section id="research">
@@ -107,6 +108,13 @@
 <p>In Store desk, save a draft count of two for salmon lot C-02, then receive two more. Applying the earlier count leaves four on record and flags the lot for review. A fresh count of four clears the hold.</p>
 <p>On 3 December, I published the store and research, then added the Japanese case study, English research and shared navigation. The public commit history begins with the browser edition. The earlier milestones here come from the original plan, archived builds and test logs.</p>
 <p class="refs"><a href="./?lang=en#store">Try the store desk</a><a href="./project.html">View the case study</a><a href="https://github.com/nha6ki/pouch-and-shelf/commits/main/">Public commit history</a></p>
+</section>
+<section id="published-tests">
+<div class="version"><b>07</b>4 DEC 2026</div>
+<h2>Checking shared stock in two browsers</h2>
+<p>I ran eight inventory cases against the static store files, covering reservations, cancellation, shipment, stock counts and expiry. All eight passed in Chromium and Firefox at both 390 and 1280 pixels wide.</p>
+<p>The recount test records two quantities. The store has five salmon pouches in total, four of them in lot C-02. Only the pouch in C-01 is available during review. Confirming the four in C-02 makes all five available again.</p>
+<p class="refs"><a href="https://nha6ki.github.io/projects/pouch-and-shelf/inventory-qa/">Inventory QA report</a><a href="https://github.com/nha6ki/pouch-and-shelf/tree/main/qa">Test scripts and results</a></p>
 </section></article></div></main>
 <footer><a href="https://nha6ki.github.io/projects/pouch-and-shelf/">Haruki Niwa · Pouch &amp; Shelf</a><a href="#top">Back to top ↑</a></footer>
 </body></html>

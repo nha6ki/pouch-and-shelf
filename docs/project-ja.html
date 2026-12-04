@@ -12,9 +12,9 @@
 <meta name="description" content="国内36商品の価格調査をもとに制作した日英対応の猫用フード通販サイト。単品とセットの在庫を一緒に管理し、棚卸し中の入荷を正しく記録する仕組みをWeb上で試せます。">
 <meta name="theme-color" content="#faf8f1">
 <link rel="stylesheet" href="./project.css?v=web4">
-<script defer src="./project.js?v=web4"></script>
+<script defer src="./project.js?v=web5"></script>
 <link rel="stylesheet" href="./navigation.css?v=layout2">
-<script defer src="./navigation.js?v=labels3"></script>
+<script defer src="./navigation.js?v=labels4"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">本文へ移動</a>
@@ -63,7 +63,7 @@
 <div class="gallery">
 <figure><button id="expand" aria-label="画面を拡大する"><img id="screen" width="1280" height="720" src="./cart-ja.jpg" alt="日本語版のカートにサーモン単品1袋と食べ比べセット2組が入った状態"></button><figcaption>ローカル版 v0.12 の画面です。画像を選ぶと拡大できます。</figcaption></figure>
 <div class="caption" aria-live="polite"><h3 id="view-title">残り3袋をどう分けるか</h3>
-<p id="view-description">食べ比べセット2組と単品1袋をカートに入れると、サーモンの在庫3袋を使い切り、どちらの数量も増やせなくなります。送料180円は注文ごとに1回だけかかり、商品代金1,058円と合わせて合計1,238円です。</p>
+<p id="view-description">食べ比べセット2組とサーモン単品1袋をカートに入れると、サーモンの在庫3袋を使い切り、どちらの数量も増やせなくなります。送料180円は注文ごとに1回だけかかり、商品代金1,058円と合わせて合計1,238円です。</p>
 <a class="line" id="try-view" href="./?lang=ja">ストアで同じ組み合わせを試す</a></div></div>
 <dialog id="zoom" aria-label="画面の拡大表示"><form method="dialog"><button>閉じる</button></form><img id="wide" alt=""></dialog>
 </div></section>
@@ -90,9 +90,10 @@
 <div><div class="eyebrow">品質検証</div><h2>注文と在庫の検証</h2>
 <p>食べ比べセット2組とサーモン単品1袋で在庫を使い切ると、どちらも追加できなくなります。単品をカートから削除すると、再びどちらかを追加できます。</p>
 <p>注文確定の応答が届かずに再送しても注文は1件にとどまり、出荷前に取り消すと確保した在庫が戻ることを確認しました。ストア分析では、送料180円を除いた商品代金1,058円が集計されます。</p></div>
-<div><h3>Web版のテスト結果</h3>
-<dl class="results"><div><dt>Node.js テスト</dt><dd>26件合格</dd></div><div><dt>Chromium テストスイート</dt><dd>8件合格</dd></div></dl>
-<p class="note">2026年12月3日にローカル環境で実施したWeb版 v0.12.0の結果です。ブラウザ試験にはChromiumを使用しました。</p><a class="line" href="./development-ja.html#testing">公開前に修正したカートの不具合を見る</a></div>
+<div><h3>公開版の在庫テスト</h3>
+<dl class="results"><div><dt>Chromium</dt><dd>8件合格</dd></div><div><dt>Firefox</dt><dd>8件合格</dd></div></dl>
+<p class="note">2026年12月4日、公開版と同じファイルを使い、両ブラウザで画面幅390pxと1280pxのそれぞれで同じ8件を確認しました。</p>
+<a class="line" href="https://nha6ki.github.io/projects/pouch-and-shelf/inventory-qa/" lang="en">在庫テストの結果と画面を見る（英語）</a></div>
 </section>
 <section class="end"><div class="wrap"><div><h2>残り3袋で試してみる</h2><p>食べ比べセットを2組、サーモンの単品を1袋カートに入れてください。次に単品を取り除き、どの商品の数量を増やせるようになるか確かめてみてください。</p></div><div class="links"><a class="pill" href="./?lang=ja">日本語で試す</a><a class="line" lang="en" href="./?lang=en">Open in English</a></div></div></section>
 </main>

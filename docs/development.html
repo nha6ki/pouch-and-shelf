@@ -63,8 +63,26 @@
 <section id="android">
 <div class="version"><b>03</b>v0.6.0 – v0.6.1</div>
 <h2>An offline stocktaking prototype</h2>
-<p>I prototyped an Android app so staff could save counts offline. I tested whether reconnecting could apply the same count twice or overwrite a shipment. The public web app lets visitors save and apply a count in one browser tab.</p>
-<p class="refs"><a href="https://nha6ki.github.io/projects/pouch-and-shelf/inventory-qa/#android">Prototype test report</a><a href="https://docs.google.com/spreadsheets/d/1cHE8VE5aPhHtS6vRaxZ80y8CNq5o5ObW2O-l3tKa_28/edit?usp=sharing">View eight stock observations in Google Sheets</a></p>
+<p>I built an Android prototype so staff could count stock without a network connection. On 3 December 2026, I tested v0.6.0 on a Pixel 7 emulator running Android 15. The public web demo uses a separate store where visitors save and apply counts in the same browser tab.</p>
+<details>
+<summary>Prototype test results and eight stock observations</summary>
+<p><strong>QA-07 · Restart and retry</strong> I counted four salmon pouches in lot C-02 offline. The pending count survived a restart. The first sync updated the store record from two to four. A second sync left the quantity and revision unchanged.</p>
+<p><strong>QA-08 · Shipment before sync</strong> I saved a second count of four. Before sync, the store shipped one pouch each from C-01 and C-02. The late count left three on record in C-02 and paused reservations for that lot. With C-01 empty, no trios were available until I confirmed three in a recount.</p>
+<table><caption>Salmon lot C-02 and trios available across all lots</caption>
+<thead><tr><th scope="col">Event</th><th scope="col">On hand</th><th scope="col">Trios</th><th scope="col">Revision</th></tr></thead>
+<tbody>
+<tr><th scope="row">Initial stock</th><td>2</td><td>3</td><td>1</td></tr>
+<tr><th scope="row">Offline after restart</th><td>2</td><td>3</td><td>1</td></tr>
+<tr><th scope="row">First sync</th><td>4</td><td>5</td><td>2</td></tr>
+<tr><th scope="row">Repeat sync</th><td>4</td><td>5</td><td>2</td></tr>
+<tr><th scope="row">Before shipment</th><td>4</td><td>5</td><td>2</td></tr>
+<tr><th scope="row">After shipment</th><td>3</td><td>3</td><td>4</td></tr>
+<tr class="hold"><th scope="row">Late count held</th><td>3</td><td>0</td><td>5</td></tr>
+<tr><th scope="row">Recount accepted</th><td>3</td><td>3</td><td>6</td></tr>
+</tbody></table>
+<p class="note">Nine checks passed. Three remain unverified, covering manual entry after camera permission was denied, scanning a printed QR code and enlarged text on a physical device. The log cannot distinguish automatic sync from a manual retry.</p>
+</details>
+<p class="refs"><a href="https://docs.google.com/spreadsheets/d/1cHE8VE5aPhHtS6vRaxZ80y8CNq5o5ObW2O-l3tKa_28/edit?usp=sharing">View eight stock observations in Google Sheets</a></p>
 </section>
 <section id="storefront">
 <div class="version"><b>04</b>v0.7.0 – v0.10.0</div>

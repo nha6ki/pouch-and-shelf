@@ -63,9 +63,27 @@
 </section>
 <section id="android">
 <div class="version"><b>03</b>v0.6.0 – v0.6.1</div>
-<h2>棚卸しの記録をオフラインで保存する試作</h2>
-<p>開発中に店舗スタッフ向けのAndroidアプリを試作しました。通信が途切れても棚卸しの記録を残せるようにし、再接続時の重複反映や、出荷後の在庫を古い記録で上書きする問題を検証しました。公開Web版では、棚卸しの仮保存と反映を同じタブで試せます。</p>
-<p class="refs"><a href="https://nha6ki.github.io/projects/pouch-and-shelf/inventory-qa/#android">試作版の検証レポート（英語）</a><a href="https://docs.google.com/spreadsheets/d/1cHE8VE5aPhHtS6vRaxZ80y8CNq5o5ObW2O-l3tKa_28/edit?usp=sharing">8時点の在庫記録をGoogle スプレッドシートで見る</a></p>
+<h2>オフラインで棚卸しできるAndroid試作版</h2>
+<p>店舗スタッフが通信の途切れた場所でも棚卸しを続けられるよう、Androidアプリを試作しました。2026年12月3日、Android 15のPixel 7エミュレーターで試作版v0.6.0を検証しました。公開Web版では、同じブラウザーのタブ内で棚卸しの記録を仮保存して反映できます。</p>
+<details>
+<summary>試作版の検証結果と8時点の在庫記録</summary>
+<p><strong>QA-07　再起動と再同期</strong> オフラインでサーモンのロットC-02を4袋と記録し、再起動後も未同期の記録が残ることを確認しました。初回同期で帳簿の在庫が2袋から4袋に変わり、再同期しても数量と更新番号は変わりませんでした。</p>
+<p><strong>QA-08　出荷後に届いた記録</strong> 再び4袋と記録した後、同期前にC-01とC-02から1袋ずつ出荷しました。古い記録を同期してもC-02は3袋のまま保たれ、再計数まで引き当てが止まりました。C-01は空なので、3袋を再確認するまでセットの有効在庫も0組でした。</p>
+<table><caption>サーモンのロットC-02と全ロットのセット在庫</caption>
+<thead><tr><th scope="col">操作</th><th scope="col">実棚（袋）</th><th scope="col">セット（組）</th><th scope="col">更新番号</th></tr></thead>
+<tbody>
+<tr><th scope="row">初期在庫</th><td>2</td><td>3</td><td>1</td></tr>
+<tr><th scope="row">オフラインで再起動</th><td>2</td><td>3</td><td>1</td></tr>
+<tr><th scope="row">初回同期</th><td>4</td><td>5</td><td>2</td></tr>
+<tr><th scope="row">再同期</th><td>4</td><td>5</td><td>2</td></tr>
+<tr><th scope="row">出荷前</th><td>4</td><td>5</td><td>2</td></tr>
+<tr><th scope="row">出荷後</th><td>3</td><td>3</td><td>4</td></tr>
+<tr class="hold"><th scope="row">古い記録を保留</th><td>3</td><td>0</td><td>5</td></tr>
+<tr><th scope="row">再計数を反映</th><td>3</td><td>3</td><td>6</td></tr>
+</tbody></table>
+<p class="note">9件合格、3件未検証です。カメラの権限を拒否した後の手入力、印刷したQRコードの読み取り、実機での文字拡大は未検証です。ログからは自動同期と手動再試行を区別できません。</p>
+</details>
+<p class="refs"><a href="https://docs.google.com/spreadsheets/d/1cHE8VE5aPhHtS6vRaxZ80y8CNq5o5ObW2O-l3tKa_28/edit?usp=sharing">8時点の在庫記録をGoogle スプレッドシートで見る</a></p>
 </section>
 <section id="storefront">
 <div class="version"><b>04</b>v0.7.0 – v0.10.0</div>

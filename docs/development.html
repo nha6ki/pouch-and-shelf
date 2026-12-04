@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How I built Pouch &amp; Shelf | Haruki Niwa</title>
-<meta name="description" content="Follow the first six retail listings through the inventory prototype, Android stocktake, checkout fixes and the release of a bilingual store demo.">
+<meta name="description" content="Follow the first six retail listings through the inventory prototype, checkout fixes and the release of a bilingual store demo.">
 <link rel="canonical" href="https://nha6ki.github.io/pouch-and-shelf/development.html">
 <link rel="alternate" hreflang="ja" href="https://nha6ki.github.io/pouch-and-shelf/development-ja.html">
 <link rel="alternate" hreflang="en" href="https://nha6ki.github.io/pouch-and-shelf/development.html">
 <meta property="og:image" content="https://nha6ki.github.io/pouch-and-shelf/shop-en.jpg">
 <meta property="og:title" content="How I built Pouch &amp; Shelf">
-<meta property="og:description" content="Follow the first six retail listings through the inventory prototype, Android stocktake, checkout fixes and the release of a bilingual store demo.">
+<meta property="og:description" content="Follow the first six retail listings through the inventory prototype, checkout fixes and the release of a bilingual store demo.">
 <link rel="stylesheet" href="./development.css?v=2">
 <link rel="stylesheet" href="./navigation.css?v=layout2">
 <script defer src="./navigation.js?v=labels3"></script>
@@ -31,7 +31,7 @@
 <nav class="chapters" aria-label="Development stages">
 <a href="#research"><span>01</span>Research & prototype</a>
 <a href="#inventory"><span>02</span>Orders & shipments</a>
-<a href="#android"><span>03</span>Android stocktake</a>
+<a href="#android"><span>03</span>Stocktaking prototype</a>
 <a href="#storefront"><span>04</span>Store & analytics</a>
 <a href="#testing"><span>05</span>Release checks</a>
 <a href="#release"><span>06</span>Publication</a>
@@ -62,22 +62,9 @@
 </section>
 <section id="android">
 <div class="version"><b>03</b>v0.6.0 – v0.6.1</div>
-<h2>The phone counted four. The shelf held three.</h2>
-<p>The Android app stores the count, lot revision and operation ID in Room. WorkManager retries with the same ID. When the emulator stopped during its first boot, I tested retries on the JVM and the store API with a stand-in client. I then ran the following test on a Pixel 7 emulator with Android 15.</p>
-<table><caption>Recorded on v0.6.0 · Salmon lot C-02</caption><thead><tr><th scope="col">Event</th><th scope="col">On hand</th><th scope="col">Revision</th><th scope="col">Trios available</th></tr></thead><tbody>
-<tr><th scope="row">Initial stock</th><td>2</td><td>1</td><td>3</td></tr>
-<tr><th scope="row">Save four offline and restart</th><td>2</td><td>1</td><td>3</td></tr>
-<tr><th scope="row">First sync</th><td>4</td><td>2</td><td>5</td></tr>
-<tr><th scope="row">Repeat sync</th><td>4</td><td>2</td><td>5</td></tr>
-<tr><th scope="row">Count four again offline</th><td>4</td><td>2</td><td>5</td></tr>
-<tr><th scope="row">Ship two</th><td>3</td><td>4</td><td>3</td></tr>
-<tr class="hold"><th scope="row">Late count held for review</th><td>3</td><td>5</td><td>0</td></tr>
-<tr><th scope="row">Recount three</th><td>3</td><td>6</td><td>3</td></tr>
-</tbody></table>
-<p>The shipment used the last pouch in C-01 and one from C-02. When the older count of four arrived, C-02 stayed at three. All remaining salmon was in that disputed lot, so the store paused every trio sale. A recount of three restored three trios without a delivery.</p>
-<p class="note">Nine checks passed, none failed and three remained untested. These covered manual entry after denying camera access, scanning a printed QR code on a physical phone and large text on the device. The log cannot distinguish automatic from manual sync.</p>
-<p>The app also reverted to English on restart and still showed a pending message after syncing. I fixed both in v0.6.1. Four Robolectric tests passed, and a screenshot after the upgrade showed the corrected display. The full run above covers v0.6.0.</p>
-<p class="refs"><a href="https://docs.google.com/spreadsheets/d/1cHE8VE5aPhHtS6vRaxZ80y8CNq5o5ObW2O-l3tKa_28/edit?usp=sharing">View all eight stock observations in Google Sheets</a><a href="./project.html#inventory">Replay the stock changes</a></p>
+<h2>An offline stocktaking prototype</h2>
+<p>I prototyped an Android app so staff could save counts offline. I tested whether reconnecting could apply the same count twice or overwrite a shipment. The public web app lets visitors save and apply a count in one browser tab.</p>
+<p class="refs"><a href="https://nha6ki.github.io/projects/pouch-and-shelf/inventory-qa/#android">Prototype test report</a><a href="https://docs.google.com/spreadsheets/d/1cHE8VE5aPhHtS6vRaxZ80y8CNq5o5ObW2O-l3tKa_28/edit?usp=sharing">View eight stock observations in Google Sheets</a></p>
 </section>
 <section id="storefront">
 <div class="version"><b>04</b>v0.7.0 – v0.10.0</div>
@@ -93,13 +80,13 @@
 <p>At checkout, the database already counted the salmon in the sets and singles together. In v0.10.0, the shop and cart still allowed both quantities to increase after I selected two trios and one salmon single.</p>
 <p>For v0.11.0, I made the interface expand each trio into its components before adding the singles. Both controls now stop at three salmon pouches and become available again when the single is removed. I also fixed Japanese tab titles on English pages and checked recovery from a failed initial request.</p>
 <figure><img loading="lazy" src="./cart-en.jpg" alt="Cart using all three available salmon pouches"><figcaption>Two trios and one salmon single cost ¥1,058 in merchandise, or ¥1,238 with delivery.</figcaption></figure>
-<p>For v0.12.0, I documented the checks and ran a local production build. It passed alongside 26 Node tests, eight Chromium suites and four Android Robolectric tests. Regenerating the comparison table and web content produced no changes. Browser coverage was limited to Chromium.</p>
+<p>For v0.12.0, I documented the checks and ran a local production build. It passed alongside 26 Node tests and eight Chromium suites. Regenerating the comparison table and web content produced no changes. Browser coverage was limited to Chromium.</p>
 </section>
 <section id="release">
 <div class="version"><b>06</b>3 DEC 2026</div>
-<h2>A second stock conflict for the browser demo</h2>
-<p>The local build uses Next.js and PostgreSQL, with a Kotlin Android app syncing to the store API. The GitHub Pages edition keeps activity in the current tab and simulates delayed sync so visitors can try it without a phone. No payment or delivery takes place.</p>
-<p>In the store desk, save a count of two for C-02, receive two more into the same lot, then sync the old count. The shop keeps four on hand and pauses sales from the lot. Recount four to release it. This time the shelf gained stock, while the emulator test covered a shipment.</p>
+<h2>Trying a stock count in the browser</h2>
+<p>I used Next.js and PostgreSQL for the local build. The public web app keeps orders and inventory changes in the current browser tab. No payment or delivery takes place.</p>
+<p>In Store desk, save a draft count of two for salmon lot C-02, then receive two more. Applying the earlier count leaves four on record and flags the lot for review. A fresh count of four clears the hold.</p>
 <p>On 3 December, I published the store and research, then added the Japanese case study, English research and shared navigation. The public commit history begins with the browser edition. The earlier milestones here come from the original plan, archived builds and test logs.</p>
 <p class="refs"><a href="./?lang=en#store">Try the store desk</a><a href="./project.html">View the case study</a><a href="https://github.com/nha6ki/pouch-and-shelf/commits/main/">Public commit history</a></p>
 </section></article></div></main>

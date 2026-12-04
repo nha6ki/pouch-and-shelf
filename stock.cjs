@@ -38,6 +38,17 @@ const post=async(action,key=crypto.randomUUID())=>(await demoRequest('/api/demo'
  assert.equal(state.availableSets,3);
  const first=memory;memory=new Map();
  assert.equal((await get()).orders.length,0);
+ // Replay the case study in the fresh store, tracking only salmon lot C-02.
+ const c02=s=>s.lots.find(l=>l.lot==='C-02');
+ state=await post({kind:'saveCount',...lot,observed:2});
+ assert.deepEqual([state.pending.observed,c02(state).on_hand],[2,2]);
+ state=await post({kind:'receive',...lot,quantity:2,expiry:c02(state).expiry});
+ assert.deepEqual([state.pending.observed,c02(state).on_hand],[2,4]);
+ state=await post({kind:'syncCount'});
+ assert.deepEqual([state.counts[0].result,c02(state).on_hand,c02(state).available],['stale',4,0]);
+ await post({kind:'saveCount',...lot,observed:4});
+ state=await post({kind:'syncCount'});
+ assert.deepEqual([state.counts[0].result,c02(state).on_hand,c02(state).available],['applied',4,4]);
  memory=first;assert.equal((await get()).orders.length,2);
  console.log('PASS shared inventory, pricing, lot allocation, duplicate prevention, rollback, cancel, shipment, count conflict, recount and separate stores');
 })().catch(e=>{console.error(e);process.exitCode=1});

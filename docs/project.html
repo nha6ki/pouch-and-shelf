@@ -9,10 +9,10 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://nha6ki.github.io/pouch-and-shelf/shop-en.jpg">
 <title>Pouch &amp; Shelf — A Bilingual Cat Food Store for Japan | Haruki Niwa</title>
-<meta name="description" content="How Haruki Niwa built a bilingual shop, connected single pouches and tasting sets to the same inventory, and tested offline stock counts on Android.">
+<meta name="description" content="Explore a bilingual web store for Japan, from a study of 36 cat food products to shared inventory, order analytics and stock counts that account for new deliveries.">
 <meta name="theme-color" content="#faf8f1">
-<link rel="stylesheet" href="./project.css?v=3">
-<script defer src="./project.js?v=labels3"></script>
+<link rel="stylesheet" href="./project.css?v=web4">
+<script defer src="./project.js?v=web4"></script>
 <link rel="stylesheet" href="./navigation.css?v=layout2">
 <script defer src="./navigation.js?v=labels3"></script>
 </head>
@@ -26,14 +26,14 @@
 <div class="eyebrow"><i></i> E-commerce case study</div>
 <h1>Pouch &amp; Shelf</h1>
 <p class="subtitle">A bilingual cat food store for Japan</p>
-<p>I built a shop where customers can buy the same salmon pouch on its own or in a tasting set. The challenge was keeping both offers accurate while orders, shipments and offline counts changed the stock.</p>
+<p>I built a shop where customers can buy the same salmon pouch on its own or in a tasting set. I built a web app that tracks both offers against the same stock, from the cart through shipping.</p>
 <div class="links"><a class="pill" href="./?lang=en">Try the store</a><a class="line" href="#inventory">See the stock test</a></div>
 </div>
 <figure class="art"><img src="./shelf.webp" width="1536" height="1024" fetchpriority="high" alt="A black cat looking at yellow, blue and red Pouch &amp; Shelf packets on a wooden shelf"></figure>
 </section>
 <dl class="facts wrap">
 <div><dt>My role</dt><dd>Research, design, development and QA</dd></div>
-<div><dt>Deliverables</dt><dd>Japanese and English store, Android stocktake app</dd></div>
+<div><dt>Deliverables</dt><dd>Bilingual storefront, inventory and order analytics</dd></div>
 <div><dt>Project type</dt><dd>Independent portfolio project</dd></div>
 </dl>
 <section class="wrap block split" id="research">
@@ -68,32 +68,31 @@
 <dialog id="zoom" aria-label="Full screenshot"><form method="dialog"><button>Close</button></form><img id="wide" alt=""></dialog>
 </div></section>
 <section id="inventory" class="wrap block">
-<div class="eyebrow">Android stocktake</div>
-<div class="story"><h2>What if the shelf changes<br> before the phone reconnects?</h2>
-<p>In a Pixel 7 emulator test, I counted four salmon pouches in lot C-02 while offline. The shop then shipped two pouches, one from each lot. Applying my old count would have added a pouch that was already gone.</p></div>
+<div class="eyebrow">Inventory accuracy</div>
+<div class="story"><h2>What if a delivery arrives<br> during a stock count?</h2>
+<p>A staff member counts two salmon pouches. Two more arrive before the count is applied. Using the earlier count would erase the delivery from the records. Follow one batch of salmon, lot C-02, through all four steps.</p></div>
 <div class="replay">
-<div class="events" role="group" aria-label="Replay the recorded stock test">
-<button data-step="0" aria-pressed="false">Count saved offline</button>
-<button data-step="1" aria-pressed="false">Order shipped</button>
-<button data-step="2" aria-pressed="true">Late count received</button>
-<button data-step="3" aria-pressed="false">Recount accepted</button>
+<div class="events" role="group" aria-label="Explore each stage of the stock count">
+<button data-step="0" aria-pressed="true">Save count of 2</button>
+<button data-step="1" aria-pressed="false">Receive 2 more</button>
+<button data-step="2" aria-pressed="false">Apply saved count</button>
+<button data-step="3" aria-pressed="false">Recount 4</button>
 </div>
-<div class="outcome" aria-live="polite">
-<div class="numbers"><div><span>On hand · C-02</span><strong id="onhand">3</strong></div><div><span>Trios available</span><strong id="sets">0</strong></div></div>
-<div id="stockviz" aria-hidden="true"></div>
-<h3 id="decision">The store holds the lot for review.</h3>
-<p id="why">The lot changed after the count. The store keeps three on hand and pauses new reservations. With no other salmon available, the trio is temporarily unavailable.</p>
+<div class="outcome" aria-live="polite" aria-atomic="true">
+<div class="numbers"><div><span>Counted pouches</span><strong id="counted">2</strong><div class="stockbar" aria-hidden="true"></div></div><div><span>Pouches on record</span><strong id="onhand">2</strong><div class="stockbar" aria-hidden="true"></div></div></div>
+<h3 id="decision">Two pouches on the shelf</h3>
+<p id="why">A staff member counts two salmon pouches in lot C-02 and saves a draft. The stock record stays at two.</p>
 </div></div>
-<p class="note">Replay of the recorded Android v0.6.0 test. The browser demo lets you simulate a similar conflict under Store desk, by receiving new stock.</p>
-<a class="line" href="./?lang=en#store">Try an offline count</a>
+<p class="note">Start with the initial inventory in Store desk. Open “Try a stock count” and save a count of 2 for C-02. Under “Receive stock”, add two salmon pouches to C-02, then apply the saved count.</p>
+<a class="line" href="./?lang=en#store">Try it in Store desk</a>
 </section>
 <section class="wrap block split proof" id="testing">
-<div><div class="eyebrow">Verification</div><h2>What I tested</h2>
-<p>I checked that retrying an order after losing its confirmation creates a single order, that cancellation releases reserved stock, and that the dashboard excludes shipping from merchandise value.</p>
-<p>The Android emulator run covered offline restart, duplicate sync and a conflicting count. I still need to check manual entry after camera access is denied, scanning a printed QR code and using large text on a device.</p></div>
-<div><h3>Local test results</h3>
-<dl class="results"><div><dt>Node.js tests</dt><dd>26 passed</dd></div><div><dt>Chromium suites</dt><dd>8 passed</dd></div><div><dt>Android JVM tests</dt><dd>4 passed</dd></div></dl>
-<p class="note">Web v0.12.0 and Android v0.6.1 · 3 December 2026. The separate emulator run used Android app v0.6.0 and had nine passes and three untested checks.</p><a class="line" href="https://docs.google.com/spreadsheets/d/1cHE8VE5aPhHtS6vRaxZ80y8CNq5o5ObW2O-l3tKa_28/edit?usp=sharing">View all eight stock observations in Google Sheets</a></div>
+<div><div class="eyebrow">Verification</div><h2>Testing orders and inventory</h2>
+<p>Two trios and one single use the last three salmon pouches. I checked that the cart blocks both increase buttons and enables them again when the shopper removes the single.</p>
+<p>I verified that retrying an order after a lost confirmation creates only one order and that cancelling it before shipment releases the stock. Store insights reports ¥1,058 in merchandise, excluding ¥180 shipping.</p></div>
+<div><h3>Web app test results</h3>
+<dl class="results"><div><dt>Node.js tests</dt><dd>26 passed</dd></div><div><dt>Chromium suites</dt><dd>8 passed</dd></div></dl>
+<p class="note">These results cover the local web build of v0.12.0 on 3 December 2026. Browser tests ran in Chromium.</p><a class="line" href="./development.html#testing">Read about the cart fix before release</a></div>
 </section>
 <section class="end"><div class="wrap"><div><h2>Try the last three pouches</h2><p>Add two tasting trios and one salmon. Then remove the single and see which options become available again.</p></div><div class="links"><a class="pill" href="./?lang=en">Open in English</a><a class="line" lang="ja" href="./?lang=ja">日本語で試す</a></div></div></section>
 </main>

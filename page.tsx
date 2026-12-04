@@ -403,14 +403,14 @@ export default function Page() {
           </tbody>
         </table>
         <p className="note">{text("判定日（日本時間）","Inventory date (Japan time) ")}{data?.day} · {text("賞味期限当日まで販売・出荷できます。有効在庫は、実棚から引当済みの分と、期限切れ・再計数中のロットを除いた数です。","Pouches can be sold and shipped through their best-before date.")}</p>
-        <details className="lot-details counting"><summary>{text("オフライン棚卸しを試す","Try an offline count")}</summary>
-          <p>{text("このタブでAndroidの保存と同期を再現します。C-02を2袋で保存し、同じロットに入荷してから同期すると、再計数が必要になります。","Simulate the Android workflow in this tab. Save a count of 2 for C-02, receive more into C-02, then sync. The store will ask you to recount.")}</p>
-          {data?.pending?<><p role="status">{data.pending.lot} · {data.pending.observed} · {text("未送信","Pending")}</p>
-          <button disabled={locked} onClick={()=>act({kind:"syncCount"})}>{text("今すぐ同期","Sync count")}</button></>:<>
+        <details className="lot-details counting"><summary>{text("棚卸しを試す","Try a stock count")}</summary>
+          <p>{text("初期在庫で試す場合は、サーモンのC-02を2袋と仮保存します。「店舗の入荷」で同じロットに2袋追加してから「記録を反映」を押すと、入荷後の4袋を保ったまま再計数を求めます。4袋と数え直して仮保存し、もう一度反映してください。","Start with the initial stock. Save a count of 2 for salmon lot C-02. Under “Receive stock”, add 2 to that lot, then choose “Apply saved count”. The store keeps 4 and asks for a recount. Save and apply a fresh count of 4 to clear the hold.")}</p>
+          {data?.pending?<><p role="status">{data.pending.lot} · {data.pending.observed} · {text("仮保存中","Draft")}</p>
+          <button disabled={locked} onClick={()=>act({kind:"syncCount"})}>{text("記録を反映","Apply saved count")}</button></>:<>
           <label>{text("棚卸しロット","Count lot")}<select value={lotIndex} onChange={e=>{chooseLot(e.target.value);setObserved("")}}>{data?.lots.map(l=><option key={l.sku+l.lot} value={l.sku+":"+l.lot}>{l.sku} / {l.lot} · {text("実棚 ","On hand ")}{l.on_hand}</option>)}</select></label>
           <label>{text("数えた袋数（引当分を含む）","Count including reserved pouches")}<input type="number" min="0" max="9999" value={observed} onChange={e=>setObserved(e.target.value)}/></label>
-          <button disabled={locked||!countLot||!/^\d{1,4}$/.test(observed)} onClick={()=>act({kind:"saveCount",sku:countLot.sku,lot:countLot.lot,observed:Number(observed)})}>{text("端末に仮保存","Save offline count")}</button></>}
-          <div aria-live="polite">{data?.counts.slice(0,3).map((c,i)=><p key={i}><b>{c.lot} · {c.observed} · {c.result==="applied"?text("反映済","Applied"):text("要再計数","Recount needed")}</b><br/>{text("同期時の実棚 ","On hand at sync ")}{c.prior} · {text("引当 ","Reserved ")}{c.held}</p>)}</div>
+          <button disabled={locked||!countLot||!/^\d{1,4}$/.test(observed)} onClick={()=>act({kind:"saveCount",sku:countLot.sku,lot:countLot.lot,observed:Number(observed)})}>{text("棚卸しを仮保存","Save draft count")}</button></>}
+          <div aria-live="polite">{data?.counts.slice(0,3).map((c,i)=><p key={i}><b>{c.lot} · {c.observed} · {c.result==="applied"?text("反映済","Applied"):text("要再計数","Recount needed")}</b><br/>{text("反映前の帳簿 ","On record before review ")}{c.prior} · {text("引当 ","Reserved ")}{c.held}</p>)}</div>
         </details>
         <details className="lot-details"><summary>{text("ロット別の在庫", "Stock by lot")}</summary>
           {data?.lots.some(l => l.lot === "LEGACY") && <p>{text("LEGACY は旧版在庫の移行用ロットです。賞味期限は移行日から30日後のデモ用仮日付です。","LEGACY identifies migrated demo stock with an assigned date 30 days after migration.")}</p>}

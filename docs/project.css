@@ -78,10 +78,11 @@ dialog img{display:block;width:min(92vw,1280px);height:auto}
 .numbers{display:flex;gap:20%;line-height:1.25}
 .numbers span{font-size:.93rem;color:#d8e7dc}
 .numbers strong{display:block;font:400 3.1rem Georgia;margin-top:6px}
-#stockviz{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 29px}
-#stockviz span{height:12px;background:#ffffff29;border-radius:3px}
-#stockviz .valid{background:#bbdcaf}
-#stockviz .hold{background:repeating-linear-gradient(125deg,#e6ac38 0 5px,#ffdc89 5px 10px)}
+.numbers>div{flex:1;min-width:0}
+.stockbar{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 29px}
+.stockbar i{height:12px;background:#ffffff29;border-radius:3px}
+.stockbar .valid{background:#bbdcaf}
+.stockbar .hold{background:repeating-linear-gradient(125deg,#e6ac38 0 5px,#ffdc89 5px 10px)}
 .outcome p{color:#ecf1e7;margin-top:12px;min-height:5.1em}
 #inventory .note{margin:18px 0 10px}
 .proof{border-top:1px solid var(--line)}

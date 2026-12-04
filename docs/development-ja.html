@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pouch &amp; Shelf の開発工程 | Haruki Niwa</title>
-<meta name="description" content="猫用ウェットフード6商品の予備調査から、日英ストア、Android棚卸し、公開前の不具合修正、GitHub Pagesでの公開までを、各版の検証記録からたどります。">
+<meta name="description" content="猫用ウェットフード6商品の予備調査から、日英ストア、在庫管理、公開前の不具合修正、GitHub Pagesでの公開までを、各版の検証記録からたどります。">
 <link rel="canonical" href="https://nha6ki.github.io/pouch-and-shelf/development-ja.html">
 <link rel="alternate" hreflang="ja" href="https://nha6ki.github.io/pouch-and-shelf/development-ja.html">
 <link rel="alternate" hreflang="en" href="https://nha6ki.github.io/pouch-and-shelf/development.html">
 <meta property="og:image" content="https://nha6ki.github.io/pouch-and-shelf/shop-ja.jpg">
 <meta property="og:title" content="Pouch &amp; Shelf の開発工程">
-<meta property="og:description" content="猫用ウェットフード6商品の予備調査から、日英ストア、Android棚卸し、公開前の不具合修正、GitHub Pagesでの公開までを、各版の検証記録からたどります。">
+<meta property="og:description" content="猫用ウェットフード6商品の予備調査から、日英ストア、在庫管理、公開前の不具合修正、GitHub Pagesでの公開までを、各版の検証記録からたどります。">
 <link rel="stylesheet" href="./development.css?v=3">
 <link rel="stylesheet" href="./navigation.css?v=layout2">
 <script defer src="./navigation.js?v=labels3"></script>
@@ -31,7 +31,7 @@
 <nav class="chapters" aria-label="開発工程の目次">
 <a href="#research"><span>01</span>予備調査と試作</a>
 <a href="#inventory"><span>02</span>注文と出荷</a>
-<a href="#android"><span>03</span>Android棚卸し</a>
+<a href="#android"><span>03</span>棚卸しの試作</a>
 <a href="#storefront"><span>04</span>日英ストアと分析</a>
 <a href="#testing"><span>05</span>公開前の修正</a>
 <a href="#release"><span>06</span>デモ公開</a>
@@ -63,22 +63,9 @@
 </section>
 <section id="android">
 <div class="version"><b>03</b>v0.6.0 – v0.6.1</div>
-<h2>端末で数えた4袋が、同期時には3袋に</h2>
-<p>Androidアプリは、数えた袋数、ロットの更新番号、操作IDをRoomに保存し、WorkManagerで同じIDを使って再送します。最初はエミュレーターが起動中に終了したため、先にJVMテストと代替クライアントで再送を確認しました。その後、Android 15のPixel 7エミュレーターで次の試験を行いました。</p>
-<table><caption>v0.6.0の記録。サーモンのロット C-02</caption><thead><tr><th scope="col">操作</th><th scope="col">実棚</th><th scope="col">更新番号</th><th scope="col">セット在庫</th></tr></thead><tbody>
-<tr><th scope="row">開始</th><td>2</td><td>1</td><td>3</td></tr>
-<tr><th scope="row">圏外で4袋と記録し、再起動</th><td>2</td><td>1</td><td>3</td></tr>
-<tr><th scope="row">初回同期</th><td>4</td><td>2</td><td>5</td></tr>
-<tr><th scope="row">同じ記録を再送</th><td>4</td><td>2</td><td>5</td></tr>
-<tr><th scope="row">再び4袋と数え、未送信</th><td>4</td><td>2</td><td>5</td></tr>
-<tr><th scope="row">2袋出荷</th><td>3</td><td>4</td><td>3</td></tr>
-<tr class="hold"><th scope="row">古い4袋が到着・保留</th><td>3</td><td>5</td><td>0</td></tr>
-<tr><th scope="row">3袋と再計数</th><td>3</td><td>6</td><td>3</td></tr>
-</tbody></table>
-<p>2袋の出荷にはC-01の最後の1袋とC-02の1袋を使いました。古い「4袋」が届いてもC-02は3袋のままです。残りのサーモンはすべてこのロットにあったため、確認中はセットの在庫表示が0になりました。3袋と数え直すと、入荷なしで3セットに戻りました。</p>
-<p class="note">12項目中9件合格、0件不合格、3件未確認。未確認はカメラ拒否後の手入力、実機での印刷QR読取、端末の文字拡大です。ログからは自動同期と手動同期を区別できません。</p>
-<p>試験中には、再起動すると日本語が英語に戻ることと、同期後も未送信の案内が残ることに気づきました。v0.6.1で両方を修正し、Robolectricの4テストに合格。更新後の画像でも表示を確認しました。上の通し試験は修正前の記録です。</p>
-<p class="refs"><a href="https://docs.google.com/spreadsheets/d/1cHE8VE5aPhHtS6vRaxZ80y8CNq5o5ObW2O-l3tKa_28/edit?usp=sharing">8時点の在庫記録をGoogle スプレッドシートで見る</a><a href="./project-ja.html#inventory">在庫の変化をたどる</a></p>
+<h2>棚卸しの記録をオフラインで保存する試作</h2>
+<p>開発中に店舗スタッフ向けのAndroidアプリを試作しました。通信が途切れても棚卸しの記録を残せるようにし、再接続時の重複反映や、出荷後の在庫を古い記録で上書きする問題を検証しました。公開Web版では、棚卸しの仮保存と反映を同じタブで試せます。</p>
+<p class="refs"><a href="https://nha6ki.github.io/projects/pouch-and-shelf/inventory-qa/#android">試作版の検証レポート（英語）</a><a href="https://docs.google.com/spreadsheets/d/1cHE8VE5aPhHtS6vRaxZ80y8CNq5o5ObW2O-l3tKa_28/edit?usp=sharing">8時点の在庫記録をGoogle スプレッドシートで見る</a></p>
 </section>
 <section id="storefront">
 <div class="version"><b>04</b>v0.7.0 – v0.10.0</div>
@@ -94,13 +81,13 @@
 <p>注文確定時のデータベース検査は、セットと単品が使う袋数を合算していました。ところがv0.10.0の商品一覧とカートでは、セット2個とサーモン1袋を選んだ後も両方の数量を増やせました。</p>
 <p>v0.11.0では画面側でもセットを構成品に分け、単品と合わせて必要数を計算しました。3袋を使い切ると両方の追加ボタンが止まり、単品を削除すると再び追加できます。英語画面に残った日本語のタブ名も修正し、初回通信に失敗しても再読込で復帰できることを確認しました。</p>
 <figure><img loading="lazy" src="./cart-ja.jpg" alt="サーモンを3袋使い切った注文確認前のカート"><figcaption>セット2個とサーモン1袋で商品代金1,058円。送料180円を含む合計は1,238円。</figcaption></figure>
-<p>v0.12.0では検証手順をまとめ、ローカルで本番用ビルド、Nodeの26テスト、Chromiumの8スイート、AndroidのRobolectric 4テストが通りました。比較表とWebコンテンツを再生成しても差分はありませんでした。ブラウザ試験はChromiumに限られます。</p>
+<p>v0.12.0では検証手順をまとめ、ローカルで本番用ビルド、Nodeの26テスト、Chromiumの8スイートが通りました。比較表とWebコンテンツを再生成しても差分はありませんでした。ブラウザ試験はChromiumに限られます。</p>
 </section>
 <section id="release">
 <div class="version"><b>06</b>2026年12月3日</div>
-<h2>公開デモでは、入荷後に古い記録を送る</h2>
-<p>開発版はNext.jsとPostgreSQLで在庫を管理し、Kotlinで作ったAndroidアプリが店舗APIと同期します。GitHub Pages版では操作を現在のタブ内に保存し、端末がなくても同期の遅れを試せるようにしました。実際の決済や配送はありません。</p>
-<p>公開デモでは「在庫・出荷管理」でC-02を2袋と記録した後、同じロットに2袋入荷し、古い記録を同期します。店は4袋を維持したまま確認待ちにします。4袋と数え直すと販売を再開できます。先ほどの出荷試験とは逆に、実棚が増えた場面です。</p>
+<h2>棚卸し中の入荷をWebで再現する</h2>
+<p>ローカル開発版はNext.jsとPostgreSQLで在庫を管理しました。GitHub Pagesで公開したWeb版は、注文や在庫の変化をブラウザのタブ内に保存します。実際の決済や配送はありません。</p>
+<p>「在庫・出荷管理」でサーモンのロットC-02を2袋と仮保存し、同じロットに2袋入荷します。入荷前の記録を反映しようとしても、帳簿は4袋のままです。4袋と数え直して記録を反映すると、このロットを再び注文に使えます。</p>
 <p>12月3日夜にストアと調査資料を公開し、日本語の制作事例、英語の市場調査、日英共通のナビゲーションを順に追加しました。公開リポジトリの履歴はブラウザ版から始まります。それ以前の工程は、当時の開発計画、各版の保存資料と試験ログから再構成しました。</p>
 <p class="refs"><a href="./?lang=ja#store">在庫・出荷管理を試す</a><a href="./project-ja.html">制作事例に戻る</a><a href="https://github.com/nha6ki/pouch-and-shelf/commits/main/">公開版の変更履歴</a></p>
 </section></article></div></main>

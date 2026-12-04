@@ -18,7 +18,14 @@ article:nth-child(2){background:var(--sage)}
 article small{display:block;color:#42382d;font-weight:650}
 .line{margin-top:18px;gap:5px}.track{height:12px;border-radius:4px;background:var(--sand);margin-top:6px;overflow:hidden}.track i{display:block;height:100%;background:var(--pine);border-radius:4px}.track.f1 i{background:#46735a}.track.f2 i{background:#739169}.track.f3 i{background:#d69a25}.line b{font-size:14px}
 table{width:100%;border-collapse:collapse;margin:10px 0}td,th{padding:12px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}th{font-size:12px}td{font-size:14px}
-.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:9px}.money{position:relative;font-weight:bold}.money i{position:absolute;height:4px;bottom:-6px;right:0;background:#d69a25;border-radius:5px}.muted{margin:10px 0 0}.tables{overflow:auto}.wide{margin-bottom:16px}.wide td{padding-block:15px}summary{cursor:pointer;font-weight:700}details p,details li{margin:12px 0;max-width:82ch}ol{padding-left:20px}.empty{padding:16px 0;font-weight:600}.actions{gap:8px}#reset{background:transparent}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:9px}.money{position:relative;font-weight:bold}.money i{position:absolute;height:4px;bottom:-6px;right:0;background:#d69a25;border-radius:5px}.muted{margin:10px 0 0}.tables{overflow:auto}.wide{margin-bottom:16px}.wide td{padding-block:15px}summary{cursor:pointer;font-weight:700}
+#methods dl{margin:14px 0 0}
+#methods dl div{display:grid;grid-template-columns:10rem 1fr;gap:14px;border-top:1px solid var(--line);padding:11px 0}
+#methods dl div:last-child{padding-bottom:0}
+#methods dt{font-weight:650}
+#methods dd{margin:0;line-height:1.65}
+@media(max-width:650px){#methods dl div{grid-template-columns:1fr;gap:3px}}
+.empty{padding:16px 0;font-weight:600}.actions{gap:8px}#reset{background:transparent}
 #csv{background:var(--ink);border-color:var(--ink);color:white}
 #csv:not(:disabled):hover{background:#544438}
 #reset:hover,#refresh:hover{background:var(--sand)}
@@ -33,7 +40,7 @@ table{width:100%;border-collapse:collapse;margin:10px 0}td,th{padding:12px 6px;t
 <div id="notice" role="status"></div>
 <div class="toolbar" id="filters"></div>
 <div id="result"></div>
-<details id="methods"></details><details id="plan" style="margin-top:12px"></details>
+<details id="methods"></details>
 </main><script>// Rows arrive in event order. Each visit belongs to its first recorded day and entry language.
 function visits(rows){
  const map=new Map();
@@ -114,12 +121,18 @@ function controls(){
  $('filters').innerHTML=Object.keys(filters).map(k=>'<label>'+l[k]+'<select id="'+k+'">'+['all',...groups[k]].map(v=>'<option value="'+v+'" '+(v===filters[k]?'selected':'')+'>'+l[v]+'</option>').join('')+'</select></label>').join('')+'<button id="reset">'+t('リセット','Reset')+'</button>';
  for(const k in filters)$(k).onchange=()=>{filters[k]=$(k).value;draw()};
  $('reset').onclick=()=>{for(const k in filters)filters[k]='all';controls();draw()};
- $('methods').innerHTML='<summary>'+t('指標の読み方と集計範囲','Definitions and scope')+'</summary>'+t(
- '<p>訪問はこのデモ内のタブ単位の識別子で集計します。同じタブでの再読込は重複しません。別のタブやブラウザで同じ人が複数回数えられる場合があります。表示言語と流入元は最初の記録時に固定します。ガイドだけを開いて離脱した人は含みません。</p><p>購入率は、取消を除く注文がある訪問数 ÷ 訪問数。注文額は注文時の税込商品小計で、出荷待ちを含み、送料と取消分を除きます。セットは1点として数え、単品には加算しません。金額はすべてデモ用です。</p><p>ファネルは一覧→追加→確認→注文の順に到達した訪問のみを集計します。詳細を開かずに追加できます。詳細後購入率は同じ商品を詳細閲覧後に注文した訪問数 ÷ 詳細閲覧訪問数。詳細画面のないセットは対象外です。分母が0のときは「—」です。</p><p>日付は初回記録の日付（日本時間）で絞り込み、その訪問に属する後日の注文も含めます。直近は実測の場合は本日、サンプルは2026年11月30日まで。端末側のイベント欠落や順序のずれで、ファネルの注文到達数と購入訪問数が異なることがあります。</p>',
- '<p>One visit represents a tab-scoped identifier in this demo, not a unique person. Reloading keeps the same visit. Entry language and first source stay fixed. Guide-only traffic is excluded.</p><p>Purchase rate divides visits with a valid order by all visits. Merchandise includes tax and open orders, excluding cancelled orders and shipping. A trio counts as one item. All amounts are for demonstration only.</p><p>The funnel requires the steps in order. Detail views are optional. View-to-buy counts visits buying the same item after its detail view, divided by visits viewing it. The trio has no detail view. A dash indicates no denominator.</p><p>Filters use the first recorded day in Japan and include later events in that visit. Periods end today for live records or on 30 Nov 2026 for simulated data. Missed or out-of-order events can cause funnel completions to differ from purchasing visits.</p>');
- $('plan').innerHTML='<summary>'+t('A/Bテスト計画　·　未実施','A/B test plan · Not started')+'</summary>'+t(
- '<p>仮説は、セットのボタンに税込価格を明記すると、価格を確認しやすくなり、セットのカート追加率が上がることです。</p><ol><li>A「セットをカートに追加」／ B「450円でセットを追加」。価格、画像、ボタン位置は共通です。</li><li>最初にセットが購入可能な商品一覧を表示した訪問を対象に、言語別に1対1で無作為に割り付け、再訪時にも同じ表示を維持します。</li><li>主指標は割付後30分以内のセット追加訪問数 ÷ 割付訪問数。補助指標は購入率、訪問当たり商品額、取消率です。</li><li>開始前に割付・露出イベントの記録を追加し、A/Aテストで検証します。仮に基準10%、検出差2ポイント、両側5%、検出力80%なら、独立2群の正規近似で各群約3,840訪問。実測の基準値で再計算し、必要数と最低14日間をともに満たした時点で1回だけ判定します。</li><li>差の95%信頼区間が0をまたぐ場合は結論を保留。購入率が低下した場合も採用を保留します。サンプルデータは判定に使いません。</li></ol>',
- '<p>Hypothesis: showing the tax-inclusive price on the button increases trio adds.</p><ol><li>A “Add trio to cart” versus B “Add trio for ¥450”. Keep placement, image and price fixed.</li><li>Randomize eligible visits 1:1 within entry language on first in-stock exposure. Persist the assignment.</li><li>Primary outcome: visits adding the trio within 30 minutes divided by assigned visits. Monitor purchase rate, merchandise per visit and cancellations.</li><li>Instrument assignments and exposures first and validate with A/A. Assuming 10% versus 12%, two-sided 5% and 80% power, the independent two-group normal approximation gives about 3,840 visits per arm. Recalculate from observed baseline before launch. Analyze once after both the sample target and 14 days are reached.</li><li>Hold if the 95% interval includes zero or purchase rate declines. Never use simulated data to decide.</li></ol>');
+ const definitions=[
+  [sample?t('集計期間','Sample period'):t('訪問数','Visits'),sample
+   ?t('「直近7日」「直近30日」は2026年11月30日までの期間です。','For sample data, the last 7 or 30 days end on November 30, 2026.')
+   :t('1タブを1訪問と数えます。再読み込みでは増えません。','Each tab counts as one visit. Reloading it adds no visits.')],
+  [t('訪問開始日','Visit start'),t('初回の記録日（日本時間）で絞り込みます。同じ訪問なら、後日の注文も含みます。','Dates use Japan time. Orders count toward the day the visit began, even when placed later.')],
+  [t('購入率','Purchase rate'),t('注文があった訪問数 ÷ 全訪問数。取り消した注文は除きます。','Share of visits with at least one order that was not cancelled.')],
+  [t('商品注文額','Merchandise'),t('出荷待ちを含む税込商品代金の合計です。送料と取消分は含みません。','Total item value including tax and pending shipments, excluding shipping fees and cancelled orders.')],
+  [t('購入ファネル','Purchase funnel'),t('商品一覧を開いた訪問を100%として、各段階を順に進んだ割合を示します。','Each percentage shows the share of shop visits that reached that step in order.')],
+  [t('詳細後購入率','View-to-buy'),t('商品詳細を見た訪問のうち、その後に同じ商品を注文した割合です。閲覧が0件なら「—」と表示します。','Share of visits to a product page that led to an order for that product. A dash means there were no detail views.')]
+ ];
+ $('methods').innerHTML='<summary>'+t('指標の見方','How to read the metrics')+'</summary><dl>'+
+  definitions.map(([term,description])=>'<div><dt>'+term+'</dt><dd>'+description+'</dd></div>').join('')+'</dl>';
 }
 function table(head,rows){
  return '<div class="tables"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td data-name="'+head[i]+'">'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
